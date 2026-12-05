@@ -144,6 +144,7 @@ Scum Warden — настольная программа для Windows, кото
 
 ## Обратная связь
 
+- Сообщество в Lolka: **https://lolka.gg/19FuuUKIO** — там разбор проблем, идеи и анонсы
 - Почта: **ScumWardenfeedback@yandex.ru**
 - Ошибки и предложения: [Issues](../../issues)
 
