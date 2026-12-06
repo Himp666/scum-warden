@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта острова SCUM: 8277 точек, сектора, фильтры и телепорт</title>
+<meta name="description" content="Интерактивная карта острова SCUM: 8277 объектов и 111 типов — бункеры, аванпосты, магазины, вода, лут, транспорт. Сектора 5×5, кластеры, пресеты фильтров, координаты и телепорт по клику.">
+<link rel="canonical" href="https://scumwarden.ru/map.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Карта острова SCUM: точки, сектора, телепорт">
+<meta property="og:description" content="8277 объектов на карте SCUM: бункеры, аванпосты, магазины, вода, лут, транспорт. Сектора, фильтры, телепорт.">
+<meta property="og:url" content="https://scumwarden.ru/map.html">
+<meta property="og:image" content="https://scumwarden.ru/assets/map.png">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Scum Warden" width="40" height="40"><span>Scum Warden</span></a>
+  <nav class="site-nav">
+    <a href="/#features">Возможности</a>
+    <a href="/commands.html">Команды</a>
+    <a href="/install.html">Установка</a>
+    <a href="/map.html">Карта</a>
+    <a href="/vs-sah.html">Сравнение</a>
+  </nav>
+  <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать</a>
+</header>
+
+<main>
+
+<section class="section page-head">
+  <h1>Карта острова SCUM</h1>
+  <p class="lead">8277 объектов, 111 типов, 25 секторов. Не «картинка с точками», а рабочий
+    инструмент: фильтры в один клик, координаты, телепорт и список групп «тип • сектор».</p>
+  <img src="/assets/map.png" alt="Карта острова SCUM с кластерами и фильтрами в Scum Warden" style="border-radius:14px;border:1px solid var(--line);margin-top:8px">
+</section>
+
+<section class="section">
+  <h2>Что на карте</h2>
+  <p>База собрана из публичной карты scum-map (тот же источник, что у других админ-тулз) и переведена
+    на русский. В ней все категории, которые нужны админу:</p>
+  <ul class="bullets">
+    <li><strong>Бункеры</strong> — обычные, секретные, заброшенные, ложи, входы Второй мировой.</li>
+    <li><strong>Аванпосты</strong> — торговцы, грот охотника, медик, механик, оружейка, парикмахер.</li>
+    <li><strong>Здания и места</strong> — магазины, школы, церкви, вышки, шахты, маяки, склады.</li>
+    <li><strong>Вода</strong> — колодцы, насосы, родники, фонтаны.</li>
+    <li><strong>Лут и радиация</strong> — шкафы, контейнеры, ящики с ураном, графит.</li>
+    <li><strong>Транспорт</strong> — спавны машин, лодок, мотоциклов, велосипедов, самолётов.</li>
+    <li><strong>Квесты и растительность</strong> — доски, почтовые ящики, книги, деревья и кусты.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Сектора и координаты</h2>
+  <p>Остров разбит на сетку <strong>5×5</strong>: строки обозначены буквами <code>D C B A Z</code>,
+    столбцы — цифрами <code>4 3 2 1 0</code>. Обозначение вида <code>D4</code> или <code>C1</code>
+    совпадает с игровым: по нему удобно договариваться в отряде и искать места по скриншотам.</p>
+  <p>Клик по точке показывает точные игровые координаты <code>X / Y / Z</code> — те же, что принимает
+    команда <code>#Teleport</code>. Кнопка <strong>ТЕЛЕПОРТ</strong> отправляет их в игру сразу,
+    без ручного ввода.</p>
+  <p>Клик по пустому месту тоже работает: программа считает координаты точки и берёт высоту
+    <code>Z</code> у ближайшей известной метки, чтобы персонаж не оказался под землёй.</p>
+</section>
+
+<section class="section">
+  <h2>Читаемость: кластеры и зум</h2>
+  <p>8277 точек на одном экране превращаются в «конфетти». Поэтому карта масштабируется по-разному:</p>
+  <ul class="bullets">
+    <li><strong>Дальний план</strong> — кластеры: кружки со счётчиком, цвет кольца — доминирующая
+      категория. Клик по кластеру плавно приближает.</li>
+    <li><strong>Средний зум</strong> — отдельные точки.</li>
+    <li><strong>Близкий зум</strong> — иконки типов: бункеры, аванпосты, магазины, вода, транспорт.</li>
+  </ul>
+  <p>Колесо мыши зумит вокруг курсора, а не вокруг центра — место под курсором остаётся на месте.
+    Внизу слева — <strong>масштабная линейка</strong> в метрах и километрах: видно реальный размер
+    острова (около 15 км в поперечнике).</p>
+</section>
+
+<section class="section">
+  <h2>Фильтры и пресеты</h2>
+  <p>Слева панель фильтров: 16 категорий, 111 типов, чекбоксы со счётчиками, поиск по названию
+    и правый клик «только это». Состояние фильтров сохраняется между запусками.</p>
+  <p>Сверху — пресеты в один клик:</p>
+  <ul class="bullets">
+    <li><strong>ВСЁ</strong> — все 8277 точек.</li>
+    <li><strong>МЕСТА</strong> — бункеры, аванпосты, здания, места, квесты, лут, радиация (1876 точек).</li>
+    <li><strong>ЛУТ</strong> — только контейнеры и шкафы.</li>
+    <li><strong>ТРАНСПОРТ</strong> — спавны машин, лодок, мотоциклов (1969 точек).</li>
+    <li><strong>РАСТЕНИЯ</strong> — деревья, кусты, ягоды, грибы.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Список групп точек</h2>
+  <p>Справа — список групп вида «Колодцы • C4»: тип плюс сектор. В нём есть поиск по типу и сектору,
+    а дальше:</p>
+  <ul class="bullets">
+    <li><strong>Клик</strong> — раскрываются точки группы с координатами.</li>
+    <li><strong>Клик по точке</strong> — карта центрируется, снизу карточка с телепортом.</li>
+    <li><strong>Двойной клик по группе</strong> — приближение к её габаритам.</li>
+    <li><strong>Правый клик</strong> — «только этот тип».</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Телепорт и команды</h2>
+  <p>Телепорт — это обычная команда <code>#Teleport X Y Z</code>, которую программа отправляет
+    в консоль администратора. Полный список команд и их аргументов —
+    на странице <a href="/commands.html">Админ-команды SCUM</a>.</p>
+  <p class="note">Спавн предмета «в выбранную точку» игра не поддерживает: <code>#SpawnItem</code>
+    не принимает координаты, предмет появляется у администратора. Это ограничение SCUM, а не программы.</p>
+</section>
+
+<section class="section cta">
+  <h2>Попробовать</h2>
+  <p>Карта, каталог, NPC и погода — в одной бесплатной программе для Windows.</p>
+  <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать Scum Warden</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">Офлайн-инструмент администратора SCUM.<br>© 2026</p></div>
+    <div><p class="footer-title">Ссылки</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
+      <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
+      <a href="https://lolka.gg/19FuuUKIO">Сообщество в Lolka</a></p></div>
+    <div><p class="footer-title">Связь</p><p class="muted">ScumWardenfeedback@yandex.ru</p></div>
+  </div>
+  <p class="disclaimer">Scum Warden не связан с Gamepires, Jagex или Devolver Digital.
+    SCUM и все игровые материалы принадлежат их правообладателям.</p>
+</footer>
+
+</body>
+</html>

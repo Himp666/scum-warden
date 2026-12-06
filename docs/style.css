@@ -328,3 +328,20 @@ details p { margin: 12px 0 2px; color: #cbb9aa; font-size: 15px; }
 @media (max-width: 760px) {
   .cmd-table { display: block; overflow-x: auto; white-space: nowrap; }
 }
+
+/* ---------- таблица сравнения ---------- */
+
+.table-wrap { overflow-x: auto; margin-bottom: 6px; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+.cmp-table th {
+  text-align: left; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--line);
+}
+.cmp-table td { padding: 10px; border-bottom: 1px solid rgba(58, 44, 35, .55); vertical-align: top; }
+.cmp-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+.cmp-table .yes { color: #cfe0c3; }
+.cmp-table .no { color: #8d7a6b; }
+.cmp-table .mid { color: #d8b98f; }
+.cmp-table tbody tr:hover { background: rgba(196, 98, 42, .06); }
+
+.page-head img { width: 100%; }

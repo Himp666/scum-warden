@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scum Admin Helper или Scum Warden: сравнение админ-инструментов для SCUM</title>
+<meta name="description" content="Честное сравнение Scum Admin Helper и Scum Warden: карта, каталог, NPC, команды, игроки, серверные настройки. Что выбрать админу SCUM и почему оба инструмента имеют право на жизнь.">
+<link rel="canonical" href="https://scumwarden.ru/vs-sah.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scum Admin Helper или Scum Warden: сравнение">
+<meta property="og:description" content="Что умеет SAH, что умеет Scum Warden и кому какой инструмент подходит.">
+<meta property="og:url" content="https://scumwarden.ru/vs-sah.html">
+<meta property="og:image" content="https://scumwarden.ru/assets/banner.png">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Scum Warden" width="40" height="40"><span>Scum Warden</span></a>
+  <nav class="site-nav">
+    <a href="/#features">Возможности</a>
+    <a href="/commands.html">Команды</a>
+    <a href="/install.html">Установка</a>
+    <a href="/map.html">Карта</a>
+    <a href="/vs-sah.html">Сравнение</a>
+  </nav>
+  <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать</a>
+</header>
+
+<main>
+
+<section class="section page-head">
+  <h1>Scum Admin Helper и Scum Warden</h1>
+  <p class="lead">Оба инструмента делают жизнь админа SCUM проще, но заходят с разных сторон.
+    Ниже — честное сравнение без «наш лучше всех»: где-то сильнее SAH, где-то мы.</p>
+</section>
+
+<section class="section">
+  <h2>Коротко</h2>
+  <p><strong>Scum Admin Helper (SAH)</strong> — большой комбайн: карта, каталог, конструктор рюкзака,
+    команды, список игроков и отрядов, редактор <code>ServerSettings</code>, экономика и рейды.
+    Если вы держите сервер и вам нужно управлять им целиком из одной программы — это к SAH.</p>
+  <p><strong>Scum Warden</strong> — бесплатный офлайн-инструмент под повседневную работу:
+    быстро найти предмет и заспавнить, ткнуть точку на карте и телепортироваться, поднять пачку NPC,
+    сменить погоду. Акцент — на карте (8277 точек против 113 групп у SAH) и на скорости.</p>
+</section>
+
+<section class="section">
+  <h2>Сравнение по возможностям</h2>
+  <div class="table-wrap">
+  <table class="cmp-table">
+    <thead>
+      <tr><th>Что</th><th>Scum Warden</th><th>Scum Admin Helper</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Каталог предметов</td><td class="yes">3081 предмет с иконками, иерархии оружия и транспорта</td><td class="yes">есть, с категориями и фильтрами</td></tr>
+      <tr><td>Карта острова</td><td class="yes">8277 точек, 111 типов, кластеры, пресеты, группы, линейка</td><td class="yes">113 групп, список точек, телепорт, маршруты</td></tr>
+      <tr><td>Наборы предметов</td><td class="yes">пресеты до 20 предметов, выдача одной кнопкой</td><td class="yes">наборы</td></tr>
+      <tr><td>Меню NPC</td><td class="yes">26 кукол / 14 животных / 20 вооружённых, портреты</td><td class="yes">Characters в каталоге</td></tr>
+      <tr><td>Время и погода</td><td class="yes">циферблат, шкала, фото-панорама</td><td class="no">—</td></tr>
+      <tr><td>Команды отдельной вкладкой</td><td class="mid">в планах (база 217 команд уже собрана)</td><td class="yes">148 команд с описаниями и избранным</td></tr>
+      <tr><td>Игроки и отряды</td><td class="no">нет</td><td class="yes">есть, включая флаги</td></tr>
+      <tr><td>Редактор ServerSettings</td><td class="no">нет</td><td class="yes">есть, вместе с экономикой и рейдами</td></tr>
+      <tr><td>Конструктор рюкзака</td><td class="no">нет</td><td class="yes">есть: сетка, повороты, вес</td></tr>
+      <tr><td>Работа с RCON</td><td class="no">нет, команды идут через окно игры</td><td class="mid">частично</td></tr>
+      <tr><td>Интернет</td><td class="yes">не нужен, только проверка обновлений</td><td class="mid">—</td></tr>
+      <tr><td>Цена</td><td class="yes">бесплатно</td><td class="mid">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">«—» значит, что по нашему обзору интерфейса SAH (версия 1.15, ноябрь 2026) такой
+    функции мы не увидели, а не что её точно нет. Если что-то устарело — напишите, поправим:
+    врать в сравнении смысла нет, люди всё равно проверят.</p>
+</section>
+
+<section class="section">
+  <h2>Что выбрать</h2>
+  <div class="install-grid">
+    <div>
+      <h3>Берите Scum Admin Helper, если…</h3>
+      <ul class="bullets">
+        <li>нужно управлять сервером целиком: игроки, отряды, настройки, экономика, рейды;</li>
+        <li>нужен конструктор рюкзака и расчёт упаковки;</li>
+        <li>хочется один большой комбайн «всё в одном».</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Берите Scum Warden, если…</h3>
+      <ul class="bullets">
+        <li>главное — карта: найти точку, посмотреть координаты и телепортироваться;</li>
+        <li>нужен быстрый каталог с иконками и понятной иерархией оружия и транспорта;</li>
+        <li>нужны NPC с портретами и пачками, время и погода одним движением;</li>
+        <li>хочется бесплатно и полностью офлайн.</li>
+      </ul>
+    </div>
+  </div>
+  <p>Инструменты не конфликтуют: часть админов держит открытыми оба — SAH для серверных дел,
+    Scum Warden для карты и повседневных спавнов.</p>
+</section>
+
+<section class="section cta">
+  <h2>Попробовать Scum Warden</h2>
+  <p>Скачать, посмотреть карту и каталог, сравнить самому — бесплатно.</p>
+  <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">Офлайн-инструмент администратора SCUM.<br>© 2026</p></div>
+    <div><p class="footer-title">Ссылки</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
+      <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
+      <a href="https://lolka.gg/19FuuUKIO">Сообщество в Lolka</a></p></div>
+    <div><p class="footer-title">Связь</p><p class="muted">ScumWardenfeedback@yandex.ru</p></div>
+  </div>
+  <p class="disclaimer">Scum Warden не связан с Gamepires, Jagex или Devolver Digital.
+    SCUM и все игровые материалы принадлежат их правообладателям. Scum Admin Helper — продукт
+    его авторов, мы не претендуем на их работу и не распространяем её.</p>
+</footer>
+
+</body>
+</html>
