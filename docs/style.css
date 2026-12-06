@@ -287,3 +287,44 @@ details p { margin: 12px 0 2px; color: #cbb9aa; font-size: 15px; }
   .hero { padding-top: 32px; }
   .lead { font-size: 16px; }
 }
+
+/* ---------- страница «Админ-команды» ---------- */
+
+.page-head { border-top: 0; padding-bottom: 6px; }
+.page-head h1 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.5px; }
+
+.cmd-search {
+  width: 100%; max-width: 620px; margin: 10px 0 18px;
+  padding: 12px 16px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--line); color: var(--text);
+  font: inherit; font-size: 15px;
+}
+.cmd-search:focus { outline: none; border-color: var(--accent); }
+.cmd-search::placeholder { color: #7f6f61; }
+
+.cmd-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmd-nav a {
+  padding: 6px 12px; border-radius: 999px; font-size: 13px;
+  background: var(--card); border: 1px solid var(--line); color: var(--muted);
+}
+.cmd-nav a:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+.cnt { color: var(--accent-hover); }
+
+.cmd-section { max-width: var(--max); margin: 0 auto; padding: 26px 20px 6px; }
+.cmd-section h2 { margin: 0 0 4px; font-size: 22px; }
+.section-sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+.cmd-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cmd-table th {
+  text-align: left; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line);
+}
+.cmd-table td { padding: 9px 10px; border-bottom: 1px solid rgba(58, 44, 35, .55); vertical-align: top; }
+.cmd-table tbody tr:hover { background: rgba(196, 98, 42, .07); }
+.cmd-table td:first-child { white-space: nowrap; }
+.cmd-table code { background: none; border: 0; padding: 0; color: #e8c9a8; font-size: 14px; }
+.cmd-table .args { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .cmd-table { display: block; overflow-x: auto; white-space: nowrap; }
+}
