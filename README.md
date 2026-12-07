@@ -10,6 +10,8 @@
 ![.NET](https://img.shields.io/badge/.NET-4.8-512bd4)
 ![язык](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-4c9a2a)
 
+🌐 **Сайт:** [scumwarden.ru](https://scumwarden.ru) · 📥 **Скачать:** [Releases](../../releases)
+
 ---
 
 ## Что это
