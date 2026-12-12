@@ -25,11 +25,12 @@
   };
 
   var PRESETS = {
-    /* «МЕСТА» как в приложении: бункеры, аванпосты, здания, места, квесты, лут, радиация */
-    places: ['Бункеры', 'Аванпосты', 'Здания', 'Места', 'Квесты', 'Лут', 'Радиация'],
-    loot: ['Лут'],
-    vehicles: ['Транспорт'],
-    plants: ['Ресурсы / Растения']
+    /* «МЕСТА» как в приложении: бункеры, аванпосты, здания, места, квесты, лут, радиация.
+       Ключи категорий стабильные (не зависят от языка и автоперевода). */
+    places: ['bunkers', 'outposts', 'buildings', 'places', 'quests', 'loot', 'radiation'],
+    loot: ['loot'],
+    vehicles: ['vehicles'],
+    plants: ['resources']
   };
 
   var mapEl = document.getElementById('scmap');
@@ -107,11 +108,19 @@
     return lang === 'en' ? t.cat_en : t.cat_ru;
   }
 
+  var catLabelCache = null;
+  function catLabel(key) {
+    if (!catLabelCache) {
+      catLabelCache = {};
+      types.forEach(function (t) { catLabelCache[t.cat] = lang === 'en' ? t.cat_en : t.cat_ru; });
+    }
+    return catLabelCache[key] || key;
+  }
+
   function buildPanel() {
     var byCat = {};
     types.forEach(function (t, i) {
-      var c = lang === 'en' ? t.cat_en : t.cat_ru;
-      (byCat[c] = byCat[c] || []).push(i);
+      (byCat[t.cat] = byCat[t.cat] || []).push(i);
     });
 
     var html = '';
@@ -123,11 +132,13 @@
       '<button type="button" data-preset="plants">' + T.plants + '</button>' +
       '</div>';
 
-    Object.keys(byCat).sort().forEach(function (cat) {
-      var list = byCat[cat];
-      html += '<div class="map-cat" data-cat="' + cat.replace(/"/g, '&quot;') + '">' +
+    Object.keys(byCat).sort(function (a, b) {
+      return catLabel(a).localeCompare(catLabel(b));
+    }).forEach(function (key) {
+      var list = byCat[key];
+      html += '<div class="map-cat" data-cat="' + key + '">' +
         '<label class="map-cat-head"><input type="checkbox" checked>' +
-        '<span>' + cat + '</span><span class="cnt">' + list.length + '</span></label>' +
+        '<span>' + catLabel(key) + '</span><span class="cnt">' + list.length + '</span></label>' +
         '<div class="map-types">';
       list.forEach(function (ti) {
         html += '<label class="map-type" data-type="' + ti + '">' +
@@ -157,7 +168,6 @@
       if (!btn) return;
       applyPreset(btn.getAttribute('data-preset'), btn);
     });
-
     searchEl.addEventListener('input', function () {
       var q = searchEl.value.trim().toLowerCase();
       panelEl.querySelectorAll('.map-cat').forEach(function (cat) {
@@ -180,11 +190,12 @@
       cat.querySelector('.map-cat-head input').checked = on;
       cat.querySelectorAll('.map-type input').forEach(function (b) { b.checked = on; });
     });
-    syncFromUi();
+    syncFromUi(true);
   }
 
-  /* После любого клика по галочкам: обновить enabled и перерисовать. */
-  function syncFromUi() {
+  /* После любого клика по галочкам: обновить enabled и перерисовать.
+     keepPreset=true — не снимать подсветку с кнопки пресета (её только что нажали). */
+  function syncFromUi(keepPreset) {
     enabled = new Set();
     panelEl.querySelectorAll('.map-type').forEach(function (row) {
       if (row.querySelector('input').checked) enabled.add(parseInt(row.getAttribute('data-type'), 10));
@@ -194,8 +205,10 @@
       var on = cat.querySelectorAll('.map-type input:checked');
       cat.querySelector('.map-cat-head input').checked = all.length > 0 && on.length === all.length;
     });
-    var any = document.querySelector('.map-presets button.on');
-    if (any) any.classList.remove('on');
+    if (!keepPreset) {
+      var any = document.querySelector('.map-presets button.on');
+      if (any) any.classList.remove('on');
+    }
     render();
   }
 
