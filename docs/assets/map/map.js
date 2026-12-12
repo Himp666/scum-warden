@@ -56,7 +56,7 @@
   var total = 0;
   var dataW = 1078, dataH = 1080;
 
-  fetch('/assets/map/points.json', { cache: 'force-cache' })
+  fetch('/assets/map/points.json?v=2', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
       types = data.types;
