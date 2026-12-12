@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCUM island map: 8277 points, sectors, filters and teleport</title>
+<meta name="description" content="Interactive SCUM island map: 8277 objects and 111 types — bunkers, outposts, shops, water, loot, vehicles. 5×5 sectors, clusters, filter presets, coordinates and one-click teleport.">
+<link rel="canonical" href="https://scumwarden.ru/en/map.html">
+<link rel="alternate" hreflang="ru" href="https://scumwarden.ru/map.html">
+<link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/map.html">
+<link rel="alternate" hreflang="x-default" href="https://scumwarden.ru/map.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scum Warden">
+<meta property="og:title" content="SCUM island map: points, sectors, teleport">
+<meta property="og:description" content="8277 objects on the SCUM map: bunkers, outposts, shops, water, loot, vehicles. Sectors, filters, teleport.">
+<meta property="og:url" content="https://scumwarden.ru/en/map.html">
+<meta property="og:image" content="https://scumwarden.ru/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SCUM island map in Scum Warden">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SCUM island map: points, sectors, teleport">
+<meta name="twitter:description" content="8277 objects: bunkers, outposts, shops, water, loot, vehicles.">
+<meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/en/"><img src="/assets/logo.png" alt="Scum Warden" width="40" height="40"><span>Scum Warden</span></a>
+  <nav class="site-nav">
+    <a href="/en/#features">Features</a>
+    <a href="/en/commands.html">Commands</a>
+    <a href="/en/install.html">Install</a>
+    <a href="/en/map.html">Map</a>
+  </nav>
+  <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Download</a>
+  <a class="btn" href="/map.html" hreflang="ru" lang="ru">RU</a>
+</header>
+
+<main>
+
+<section class="section page-head">
+  <h1>SCUM island map</h1>
+  <p class="lead">8277 objects, 111 types, 25 sectors. Not a "picture with dots" but a working
+    tool: one-click filters, coordinates, teleport and a list of "type • sector" groups.</p>
+  <img src="/assets/map.png" alt="SCUM island map with clusters and filters in Scum Warden" style="border-radius:14px;border:1px solid var(--line);margin-top:8px">
+</section>
+
+<section class="section">
+  <h2>What's on the map</h2>
+  <p>The database is built from the public scum-map (the same source other admin tools use) and has been
+    localized. It covers every category an admin needs:</p>
+  <ul class="bullets">
+    <li><strong>Bunkers</strong> — regular, secret, abandoned, lodges, WWII entrances.</li>
+    <li><strong>Outposts</strong> — traders, the hunter's grotto, medic, mechanic, armory, barber.</li>
+    <li><strong>Buildings and places</strong> — shops, schools, churches, towers, mines, lighthouses, warehouses.</li>
+    <li><strong>Water</strong> — wells, pumps, springs, fountains.</li>
+    <li><strong>Loot and radiation</strong> — cabinets, containers, uranium crates, graphite.</li>
+    <li><strong>Vehicles</strong> — spawns for cars, boats, motorcycles, bicycles, planes.</li>
+    <li><strong>Quests and vegetation</strong> — boards, mailboxes, books, trees and bushes.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Sectors and coordinates</h2>
+  <p>The island is split into a <strong>5×5</strong> grid: rows are marked with the letters <code>D C B A Z</code>
+    and columns with the digits <code>4 3 2 1 0</code>. A designation like <code>D4</code> or <code>C1</code>
+    matches the game, so it's handy for agreeing on a spot with your squad and for finding places from screenshots.</p>
+  <p>Clicking a point shows its exact in-game coordinates <code>X / Y / Z</code> — the same ones the
+    <code>#Teleport</code> command accepts. The <strong>TELEPORT</strong> button sends them into the game
+    right away, with no manual typing.</p>
+  <p>Clicking an empty spot works too: the program works out the coordinates of that point and takes the
+    <code>Z</code> height from the nearest known marker, so your character doesn't end up underground.</p>
+</section>
+
+<section class="section">
+  <h2>Readability: clusters and zoom</h2>
+  <p>8277 points on a single screen turn into confetti. That's why the map scales in stages:</p>
+  <ul class="bullets">
+    <li><strong>Zoomed out</strong> — clusters: circles with a counter, and the color of the ring is the
+      dominant category. Clicking a cluster zooms in smoothly.</li>
+    <li><strong>Medium zoom</strong> — individual points.</li>
+    <li><strong>Close zoom</strong> — type icons: bunkers, outposts, shops, water, vehicles.</li>
+  </ul>
+  <p>The mouse wheel zooms around the cursor rather than around the center, so the spot under the cursor
+    stays put. In the bottom left corner there's a <strong>scale bar</strong> in meters and kilometers: you can
+    see the real size of the island (about 15 km across).</p>
+</section>
+
+<section class="section">
+  <h2>Filters and presets</h2>
+  <p>On the left is the filter panel: 16 categories, 111 types, checkboxes with counters, a search by name
+    and a right-click "only this". The filter state is saved between launches.</p>
+  <p>Along the top are one-click presets:</p>
+  <ul class="bullets">
+    <li><strong>ALL</strong> — all 8277 points.</li>
+    <li><strong>PLACES</strong> — bunkers, outposts, buildings, places, quests, loot, radiation (1876 points).</li>
+    <li><strong>LOOT</strong> — containers and cabinets only.</li>
+    <li><strong>VEHICLES</strong> — spawns for cars, boats, motorcycles (1969 points).</li>
+    <li><strong>PLANTS</strong> — trees, bushes, berries, mushrooms.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>List of point groups</h2>
+  <p>On the right is a list of groups like "Wells • C4": the type plus the sector. It has a search by type
+    and sector, and then:</p>
+  <ul class="bullets">
+    <li><strong>Click</strong> — expands the group's points with their coordinates.</li>
+    <li><strong>Click a point</strong> — the map centers on it and a card with teleport appears at the bottom.</li>
+    <li><strong>Double-click a group</strong> — zooms to fit its bounds.</li>
+    <li><strong>Right-click</strong> — "only this type".</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Teleport and commands</h2>
+  <p>Teleport is just the regular <code>#Teleport X Y Z</code> command, which the program sends to the
+    admin console. The full list of commands and their arguments is on the
+    <a href="/en/commands.html">SCUM admin commands</a> page.</p>
+  <p class="note">Spawning an item "at the selected point" isn't something the game supports: <code>#SpawnItem</code>
+    doesn't accept coordinates, so the item appears at the admin's position. That's a SCUM limitation, not the program's.</p>
+</section>
+
+<section class="section cta">
+  <h2>Try it</h2>
+  <p>The map, the item catalog, NPCs and weather — in one free program for Windows.</p>
+  <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Download Scum Warden</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">Offline admin tool for SCUM.<br>© 2026</p></div>
+    <div><p class="footer-title">Links</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
+      <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
+      <a href="https://lolka.gg/19FuuUKIO">Lolka community</a></p></div>
+    <div><p class="footer-title">Contact</p><p class="muted">ScumWardenfeedback@yandex.ru</p></div>
+  </div>
+  <p class="disclaimer">Scum Warden is not affiliated with Gamepires, Jagex or Devolver Digital.
+    SCUM and all game assets belong to their respective owners.</p>
+</footer>
+
+</body>
+</html>

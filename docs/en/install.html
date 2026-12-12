@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install Scum Warden — setup and first launch of the SCUM admin tool</title>
+<meta name="description" content="Installing Scum Warden step by step: the installer or the portable archive, requirements (Windows 10/11, .NET 4.8), first launch, and what to do if your antivirus complains or the program can't find the game.">
+<link rel="canonical" href="https://scumwarden.ru/en/install.html">
+<link rel="alternate" hreflang="ru" href="https://scumwarden.ru/install.html">
+<link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/install.html">
+<link rel="alternate" hreflang="x-default" href="https://scumwarden.ru/install.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scum Warden">
+<meta property="og:title" content="How to install Scum Warden — setup and first launch">
+<meta property="og:description" content="Installer or portable archive, requirements, first launch and fixes for common problems.">
+<meta property="og:url" content="https://scumwarden.ru/en/install.html">
+<meta property="og:image" content="https://scumwarden.ru/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to install Scum Warden">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to install Scum Warden — setup and first launch">
+<meta name="twitter:description" content="Installer or portable archive, requirements and fixes for common problems.">
+<meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to install Scum Warden",
+  "description": "Installing the offline SCUM admin tool on Windows 10/11.",
+  "totalTime": "PT5M",
+  "tool": [{ "@type": "HowToTool", "name": "Windows 10/11" }],
+  "step": [
+    { "@type": "HowToStep", "name": "Download the installer", "text": "Download ScumWarden_Setup from the official Releases page on GitHub." },
+    { "@type": "HowToStep", "name": "Run it and accept the license", "text": "Run the installer, read and accept the license, choose a folder." },
+    { "@type": "HowToStep", "name": "First launch", "text": "Open the program from the Start menu, pick a theme and a tab." },
+    { "@type": "HowToStep", "name": "Check the game", "text": "Run SCUM in windowed mode — the program will find the window and send commands to the admin console." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/en/"><img src="/assets/logo.png" alt="Scum Warden" width="40" height="40"><span>Scum Warden</span></a>
+  <nav class="site-nav">
+    <a href="/en/#features">Features</a>
+    <a href="/en/commands.html">Commands</a>
+    <a href="/en/install.html">Install</a>
+    <a href="/en/map.html">Map</a>
+  </nav>
+  <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Download</a>
+  <a class="btn" href="/install.html" hreflang="ru" lang="ru">RU</a>
+</header>
+
+<main>
+
+<section class="section page-head">
+  <h1>Installing Scum Warden</h1>
+  <p class="lead">Five minutes, and you don't need administrator rights to install it. The program
+    installs into your user profile, and all the data (items, map, NPCs) stays locally in the
+    <code>data</code> folder next to the program.</p>
+</section>
+
+<section class="section">
+  <h2>What you'll need</h2>
+  <ul class="bullets">
+    <li><strong>Windows 10 or 11</strong> (64-bit).</li>
+    <li><strong>.NET Framework 4.8</strong> — it comes with Windows 10/11, so there's nothing extra to download.</li>
+    <li><strong>SCUM in windowed mode</strong> — commands are sent to the game window, and in fullscreen mode the window can't be found.</li>
+    <li><strong>Admin rights on the server</strong> — those are for the commands themselves, not for the installation.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Option 1 — the installer (recommended)</h2>
+  <ol class="steps">
+    <li>Open the <a href="https://github.com/Himp666/scum-warden/releases/latest">releases page</a>
+      and download <code>ScumWarden_Setup_v1.4.0.exe</code>.</li>
+    <li>Run it. The wizard shows the license — read it and click "I ACCEPT".</li>
+    <li>Choose a folder (the default is <code>%LOCALAPPDATA%\ScumWarden</code>) and wait while it unpacks.</li>
+    <li>Done: a shortcut now sits in Start and on the desktop, and the program is listed among your installed apps.</li>
+  </ol>
+  <p class="note">This is a per-user install: the files go into your profile and UAC never asks for a password.
+    If you pick a protected folder (for example <code>C:\Program Files</code>), the installer will offer to
+    restart with administrator rights on its own.</p>
+</section>
+
+<section class="section">
+  <h2>Option 2 — the portable archive</h2>
+  <ol class="steps">
+    <li>Download <code>ScumWarden_v1.4.0.zip</code> from the same releases page.</li>
+    <li>Unpack the archive <strong>in full</strong> into any folder (for example <code>D:\ScumWarden</code>).</li>
+    <li>Run <code>ScumWarden.exe</code> from that folder.</li>
+  </ol>
+  <p class="note">Don't pull a single exe out of the archive: the <code>data</code> and <code>Images</code> folders
+    have to sit next to it, because that's where the items, the map, the icons and the NPC portraits live.
+    Without them the program still starts, but stays empty.</p>
+</section>
+
+<section class="section">
+  <h2>First launch</h2>
+  <ol class="steps">
+    <li>On the first launch the program asks you to accept the license — that's a one-off, and the
+      fact is stored in <code>settings.json</code>.</li>
+    <li>A welcome screen appears with five tabs: ITEMS, SERVER, MAP, NPC, PRESETS.
+      Pick the one you need — the program remembers it and opens on that tab next time.</li>
+    <li>In Settings (⚙) you can choose a theme (Graphite, Steel, Olive, Convict), an accent color,
+      the send delay and how the window behaves.</li>
+    <li>Start SCUM in windowed mode. The program finds the game window and starts sending commands
+      through the admin console.</li>
+  </ol>
+  <p>To check that everything works, open the SERVER tab → TIME &amp; WEATHER, pick 12:00
+    and click "APPLY". The time of day changes in the game.</p>
+</section>
+
+<section class="section">
+  <h2>If something goes wrong</h2>
+
+  <details>
+    <summary>Your antivirus or SmartScreen flags the exe</summary>
+    <p>It's a false positive: the program is obfuscated so that it can't be taken apart, and antivirus
+      engines often flag code like that heuristically. Download only from the
+      <a href="https://github.com/Himp666/scum-warden">official repository</a> and add the program
+      folder to your exclusions. To get past SmartScreen, use "More info" → "Run anyway".</p>
+  </details>
+
+  <details>
+    <summary>The program can't find the game</summary>
+    <p>Check three things: SCUM is running <strong>in windowed mode</strong>; the program runs under the same
+      user as the game; and if the game runs as administrator, start the program as administrator too.</p>
+  </details>
+
+  <details>
+    <summary>It says "press F9"</summary>
+    <p>That means the command is prepared but can't be sent right now (the focus isn't on the game window).
+      Switch to SCUM and press <strong>F9</strong> — the command goes through.</p>
+  </details>
+
+  <details>
+    <summary>The catalog is empty, there's no map and no NPC portraits</summary>
+    <p>The <code>data</code> and <code>Images</code> folders next to the exe are missing. Unpack the whole
+      archive or reinstall the program with the installer.</p>
+  </details>
+
+  <details>
+    <summary>How to uninstall the program</summary>
+    <p>Through "Programs and Features" or by running <code>Uninstall.exe</code> in the program folder.
+      Your settings (<code>settings.json</code>), presets (<code>presets.json</code>) and logs are left behind —
+      you can delete them by hand if you no longer need them.</p>
+  </details>
+
+  <details>
+    <summary>Where the log is</summary>
+    <p><code>sat_log.txt</code> next to the program. Every command sent and its result shows up there.
+      If you run into a problem, attach that file to your message — in the
+      <a href="https://lolka.gg/19FuuUKIO">community</a> or by email to ScumWardenfeedback@yandex.ru.</p>
+  </details>
+</section>
+
+<section class="section cta">
+  <h2>Download</h2>
+  <p>The installer and the portable archive, latest version, are in the Releases section.</p>
+  <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Go to downloads</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">Offline admin tool for SCUM.<br>© 2026</p></div>
+    <div><p class="footer-title">Links</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
+      <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
+      <a href="https://lolka.gg/19FuuUKIO">Lolka community</a></p></div>
+    <div><p class="footer-title">Contact</p><p class="muted">ScumWardenfeedback@yandex.ru</p></div>
+  </div>
+  <p class="disclaimer">Scum Warden is not affiliated with Gamepires, Jagex or Devolver Digital.
+    SCUM and all game assets belong to their respective owners.</p>
+</footer>
+
+</body>
+</html>
