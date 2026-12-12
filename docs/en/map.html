@@ -3,30 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCUM island map: 8277 points, sectors, filters and teleport</title>
-<meta name="description" content="Interactive SCUM island map: 8277 markers and 111 types — bunkers, outposts, traders, loot, vehicles. 5×5 sectors, filters and click-to-teleport.">
+<title>SCUM interactive map — 8277 markers, sectors, teleport</title>
+<meta name="description" content="Interactive SCUM island map: 8277 objects and 111 types — bunkers, outposts, traders, loot, vehicles. Filters, 5×5 sectors, coordinates and click-to-teleport.">
 <link rel="canonical" href="https://scumwarden.ru/en/map.html">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/map.html">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/map.html">
 <link rel="alternate" hreflang="x-default" href="https://scumwarden.ru/map.html">
 <meta name="robots" content="index, follow">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Scum Warden">
-<meta property="og:title" content="SCUM island map: points, sectors, teleport">
-<meta property="og:description" content="8277 objects on the SCUM map: bunkers, outposts, shops, water, loot, vehicles. Sectors, filters, teleport.">
+<meta property="og:title" content="SCUM interactive island map">
+<meta property="og:description" content="8277 markers, 111 types: bunkers, outposts, traders, water, loot, vehicles. Filters, sectors, teleport.">
 <meta property="og:url" content="https://scumwarden.ru/en/map.html">
 <meta property="og:image" content="https://scumwarden.ru/assets/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SCUM island map in Scum Warden">
+<meta property="og:image:alt" content="SCUM interactive island map">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SCUM island map: points, sectors, teleport">
-<meta name="twitter:description" content="8277 objects: bunkers, outposts, shops, water, loot, vehicles.">
+<meta name="twitter:title" content="SCUM interactive island map">
+<meta name="twitter:description" content="8277 markers and 111 types: bunkers, outposts, traders, loot, vehicles. Filters and teleport.">
 <meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "SCUM interactive island map",
+  "url": "https://scumwarden.ru/en/map.html",
+  "inLanguage": "en",
+  "isPartOf": { "@type": "WebSite", "name": "Scum Warden", "url": "https://scumwarden.ru/en/" },
+  "about": {
+    "@type": "VideoGame",
+    "name": "SCUM",
+    "applicationCategory": "Game"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -44,23 +60,37 @@
 
 <main>
 
-<section class="section page-head">
-  <h1>SCUM island map</h1>
-  <p class="lead">8277 objects, 111 types, 25 sectors. Not a "picture with dots" but a working
-    tool: one-click filters, coordinates, teleport and a list of "type • sector" groups.</p>
-  <img src="/assets/map.png" alt="SCUM island map with clusters and filters in Scum Warden" style="border-radius:14px;border:1px solid var(--line);margin-top:8px">
+<section class="map-section page-head">
+  <h1>SCUM interactive island map</h1>
+  <p class="lead">8277 markers, 111 types, 25 sectors. One-click filters, type search, coordinates
+    and teleport right in your browser — no installation needed.</p>
+
+  <div class="map-bar">
+    <button type="button" id="map-toggle" class="map-toggle btn">Filters</button>
+    <span id="map-status" class="map-status">loading map…</span>
+  </div>
+
+  <div class="map-layout">
+    <aside id="map-filters" class="map-aside">
+      <input id="map-search" type="search" placeholder="Search type…" aria-label="Search marker type">
+    </aside>
+    <div class="map-canvas-wrap">
+      <div id="scmap" role="application" aria-label="SCUM interactive island map"></div>
+      <div id="map-loading" class="map-loading">loading map…</div>
+    </div>
+  </div>
 </section>
 
 <section class="section">
   <h2>What's on the map</h2>
-  <p>The database is built from the public scum-map (the same source other admin tools use) and has been
-    localized. It covers every category an admin needs:</p>
+  <p>The database comes from the public scum-map catalog — the same source other admin tools use.
+    It covers every category an admin (or a regular player) needs:</p>
   <ul class="bullets">
-    <li><strong>Bunkers</strong> — regular, secret, abandoned, lodges, WWII entrances.</li>
-    <li><strong>Outposts</strong> — traders, the hunter's grotto, medic, mechanic, armory, barber.</li>
-    <li><strong>Buildings and places</strong> — shops, schools, churches, towers, mines, lighthouses, warehouses.</li>
+    <li><strong>Bunkers</strong> — regular, secret, abandoned, hatches, WWII entrances.</li>
+    <li><strong>Outposts</strong> — traders, hunter's grotto, medic, mechanic, armory, hairdresser.</li>
+    <li><strong>Buildings and places</strong> — shops, schools, churches, towers, quarries, lighthouses, warehouses.</li>
     <li><strong>Water</strong> — wells, pumps, springs, fountains.</li>
-    <li><strong>Loot and radiation</strong> — cabinets, containers, uranium crates, graphite.</li>
+    <li><strong>Loot and radiation</strong> — lockers, containers, uranium crates, graphite.</li>
     <li><strong>Vehicles</strong> — spawns for cars, boats, motorcycles, bicycles, planes.</li>
     <li><strong>Quests and vegetation</strong> — boards, mailboxes, books, trees and bushes.</li>
   </ul>
@@ -68,68 +98,33 @@
 
 <section class="section">
   <h2>Sectors and coordinates</h2>
-  <p>The island is split into a <strong>5×5</strong> grid: rows are marked with the letters <code>D C B A Z</code>
-    and columns with the digits <code>4 3 2 1 0</code>. A designation like <code>D4</code> or <code>C1</code>
-    matches the game, so it's handy for agreeing on a spot with your squad and for finding places from screenshots.</p>
-  <p>Clicking a point shows its exact in-game coordinates <code>X / Y / Z</code> — the same ones the
-    <code>#Teleport</code> command accepts. The <strong>TELEPORT</strong> button sends them into the game
-    right away, with no manual typing.</p>
-  <p>Clicking an empty spot works too: the program works out the coordinates of that point and takes the
-    <code>Z</code> height from the nearest known marker, so your character doesn't end up underground.</p>
+  <p>The island is split into a <strong>5×5</strong> grid: rows are <code>D C B A Z</code>,
+    columns are <code>4 3 2 1 0</code>. A label like <code>D4</code> or <code>C1</code> matches the
+    in-game one, so it's easy to talk about a location with your squad.</p>
+  <p>Click a marker to see its sector, category and exact game coordinates <code>X / Y / Z</code> —
+    the same ones the <code>#Teleport</code> command takes. The “Copy teleport” button puts the ready
+    command on your clipboard.</p>
 </section>
 
 <section class="section">
-  <h2>Readability: clusters and zoom</h2>
-  <p>8277 points on a single screen turn into confetti. That's why the map scales in stages:</p>
+  <h2>How to use the map</h2>
   <ul class="bullets">
-    <li><strong>Zoomed out</strong> — clusters: circles with a counter, and the color of the ring is the
-      dominant category. Clicking a cluster zooms in smoothly.</li>
-    <li><strong>Medium zoom</strong> — individual points.</li>
-    <li><strong>Close zoom</strong> — type icons: bunkers, outposts, shops, water, vehicles.</li>
+    <li><strong>Clusters.</strong> Zoomed out, markers are grouped into circles with a counter —
+      click to zoom into the group, then individual points appear.</li>
+    <li><strong>Filters.</strong> On the left: 12 categories and 111 types with checkboxes and counts;
+      the <code>ALL · PLACES · LOOT · VEHICLES · PLANTS</code> presets switch a set in one click.</li>
+    <li><strong>Search.</strong> Type “bunker”, “well” or “outpost” — only matching types stay.</li>
+    <li><strong>Teleport.</strong> Click a marker → coordinates and a copy button for
+      <code>#Teleport X Y Z</code>.</li>
   </ul>
-  <p>The mouse wheel zooms around the cursor rather than around the center, so the spot under the cursor
-    stays put. In the bottom left corner there's a <strong>scale bar</strong> in meters and kilometers: you can
-    see the real size of the island (about 15 km across).</p>
-</section>
-
-<section class="section">
-  <h2>Filters and presets</h2>
-  <p>On the left is the filter panel: 16 categories, 111 types, checkboxes with counters, a search by name
-    and a right-click "only this". The filter state is saved between launches.</p>
-  <p>Along the top are one-click presets:</p>
-  <ul class="bullets">
-    <li><strong>ALL</strong> — all 8277 points.</li>
-    <li><strong>PLACES</strong> — bunkers, outposts, buildings, places, quests, loot, radiation (1876 points).</li>
-    <li><strong>LOOT</strong> — containers and cabinets only.</li>
-    <li><strong>VEHICLES</strong> — spawns for cars, boats, motorcycles (1969 points).</li>
-    <li><strong>PLANTS</strong> — trees, bushes, berries, mushrooms.</li>
-  </ul>
-</section>
-
-<section class="section">
-  <h2>List of point groups</h2>
-  <p>On the right is a list of groups like "Wells • C4": the type plus the sector. It has a search by type
-    and sector, and then:</p>
-  <ul class="bullets">
-    <li><strong>Click</strong> — expands the group's points with their coordinates.</li>
-    <li><strong>Click a point</strong> — the map centers on it and a card with teleport appears at the bottom.</li>
-    <li><strong>Double-click a group</strong> — zooms to fit its bounds.</li>
-    <li><strong>Right-click</strong> — "only this type".</li>
-  </ul>
-</section>
-
-<section class="section">
-  <h2>Teleport and commands</h2>
-  <p>Teleport is just the regular <code>#Teleport X Y Z</code> command, which the program sends to the
-    admin console. The full list of commands and their arguments is on the
-    <a href="/en/commands.html">SCUM admin commands</a> page.</p>
-  <p class="note">Spawning an item "at the selected point" isn't something the game supports: <code>#SpawnItem</code>
-    doesn't accept coordinates, so the item appears at the admin's position. That's a SCUM limitation, not the program's.</p>
+  <p class="note">The map works in your browser and needs no install. The same markers — but with
+    commands sent into the game — live in the free Scum Warden app for Windows.</p>
 </section>
 
 <section class="section cta">
-  <h2>Try it</h2>
-  <p>The map, the item catalog, NPCs and weather — in one free program for Windows.</p>
+  <h2>Teleport straight from the game</h2>
+  <p>In the app a click on a marker sends <code>#Teleport</code> to the SCUM console, and you also get
+    an item catalog, NPC menu, presets, time and weather.</p>
   <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Download Scum Warden</a>
 </section>
 
@@ -137,7 +132,7 @@
 
 <footer class="site-footer">
   <div class="footer-cols">
-    <div><p class="footer-brand">Scum Warden</p><p class="muted">Offline admin tool for SCUM.<br>© 2026</p></div>
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">Offline SCUM admin tool.<br>© 2026</p></div>
     <div><p class="footer-title">Links</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
       <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
       <a href="https://lolka.gg/19FuuUKIO">Lolka community</a></p></div>
@@ -147,5 +142,7 @@
     SCUM and all game assets belong to their respective owners.</p>
 </footer>
 
+<script src="/assets/leaflet/leaflet.js"></script>
+<script src="/assets/map/map.js"></script>
 </body>
 </html>

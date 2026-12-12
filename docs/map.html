@@ -3,30 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Карта острова SCUM: 8277 точек, сектора, фильтры и телепорт</title>
-<meta name="description" content="Интерактивная карта острова SCUM: 8277 объектов и 111 типов — бункеры, аванпосты, магазины, лут, транспорт. Сектора 5×5, фильтры и телепорт по клику.">
+<title>Интерактивная карта SCUM — 8277 точек, сектора, телепорт</title>
+<meta name="description" content="Интерактивная карта острова SCUM: 8277 объектов и 111 типов — бункеры, аванпосты, магазины, лут, транспорт. Фильтры, сектора 5×5, координаты и телепорт по клику.">
 <link rel="canonical" href="https://scumwarden.ru/map.html">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/map.html">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/map.html">
 <link rel="alternate" hreflang="x-default" href="https://scumwarden.ru/map.html">
 <meta name="robots" content="index, follow">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Scum Warden">
-<meta property="og:title" content="Карта острова SCUM: точки, сектора, телепорт">
-<meta property="og:description" content="8277 объектов на карте SCUM: бункеры, аванпосты, магазины, вода, лут, транспорт. Сектора, фильтры, телепорт.">
+<meta property="og:title" content="Интерактивная карта острова SCUM">
+<meta property="og:description" content="8277 объектов, 111 типов: бункеры, аванпосты, магазины, вода, лут, транспорт. Фильтры, сектора, телепорт.">
 <meta property="og:url" content="https://scumwarden.ru/map.html">
 <meta property="og:image" content="https://scumwarden.ru/assets/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Карта острова SCUM в Scum Warden">
+<meta property="og:image:alt" content="Интерактивная карта острова SCUM">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Карта острова SCUM: точки, сектора, телепорт">
-<meta name="twitter:description" content="8277 объектов: бункеры, аванпосты, магазины, вода, лут, транспорт.">
+<meta name="twitter:title" content="Интерактивная карта острова SCUM">
+<meta name="twitter:description" content="8277 объектов и 111 типов: бункеры, аванпосты, магазины, лут, транспорт. Фильтры и телепорт.">
 <meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Интерактивная карта острова SCUM",
+  "url": "https://scumwarden.ru/map.html",
+  "inLanguage": "ru",
+  "isPartOf": { "@type": "WebSite", "name": "Scum Warden", "url": "https://scumwarden.ru/" },
+  "about": {
+    "@type": "VideoGame",
+    "name": "SCUM",
+    "applicationCategory": "Game"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -44,17 +60,31 @@
 
 <main>
 
-<section class="section page-head">
-  <h1>Карта острова SCUM</h1>
-  <p class="lead">8277 объектов, 111 типов, 25 секторов. Не «картинка с точками», а рабочий
-    инструмент: фильтры в один клик, координаты, телепорт и список групп «тип • сектор».</p>
-  <img src="/assets/map.png" alt="Карта острова SCUM с кластерами и фильтрами в Scum Warden" style="border-radius:14px;border:1px solid var(--line);margin-top:8px">
+<section class="map-section page-head">
+  <h1>Интерактивная карта острова SCUM</h1>
+  <p class="lead">8277 объектов, 111 типов, 25 секторов. Фильтры в один клик, поиск по типу,
+    координаты и телепорт прямо в браузере — без установки программы.</p>
+
+  <div class="map-bar">
+    <button type="button" id="map-toggle" class="map-toggle btn">Фильтры</button>
+    <span id="map-status" class="map-status">загрузка карты…</span>
+  </div>
+
+  <div class="map-layout">
+    <aside id="map-filters" class="map-aside">
+      <input id="map-search" type="search" placeholder="Поиск типа…" aria-label="Поиск типа точки">
+    </aside>
+    <div class="map-canvas-wrap">
+      <div id="scmap" role="application" aria-label="Интерактивная карта острова SCUM"></div>
+      <div id="map-loading" class="map-loading">загрузка карты…</div>
+    </div>
+  </div>
 </section>
 
 <section class="section">
   <h2>Что на карте</h2>
-  <p>База собрана из публичной карты scum-map (тот же источник, что у других админ-тулз) и переведена
-    на русский. В ней все категории, которые нужны админу:</p>
+  <p>База собрана из публичной карты scum-map — тот же источник, что у других админ-инструментов.
+    В ней все категории, которые нужны админу и просто игроку:</p>
   <ul class="bullets">
     <li><strong>Бункеры</strong> — обычные, секретные, заброшенные, ложи, входы Второй мировой.</li>
     <li><strong>Аванпосты</strong> — торговцы, грот охотника, медик, механик, оружейка, парикмахер.</li>
@@ -71,65 +101,31 @@
   <p>Остров разбит на сетку <strong>5×5</strong>: строки обозначены буквами <code>D C B A Z</code>,
     столбцы — цифрами <code>4 3 2 1 0</code>. Обозначение вида <code>D4</code> или <code>C1</code>
     совпадает с игровым: по нему удобно договариваться в отряде и искать места по скриншотам.</p>
-  <p>Клик по точке показывает точные игровые координаты <code>X / Y / Z</code> — те же, что принимает
-    команда <code>#Teleport</code>. Кнопка <strong>ТЕЛЕПОРТ</strong> отправляет их в игру сразу,
-    без ручного ввода.</p>
-  <p>Клик по пустому месту тоже работает: программа считает координаты точки и берёт высоту
-    <code>Z</code> у ближайшей известной метки, чтобы персонаж не оказался под землёй.</p>
+  <p>Клик по точке показывает сектор, категорию и точные игровые координаты <code>X / Y / Z</code> —
+    те же, что принимает команда <code>#Teleport</code>. Кнопка «Скопировать телепорт» кладёт
+    готовую команду в буфер обмена.</p>
 </section>
 
 <section class="section">
-  <h2>Читаемость: кластеры и зум</h2>
-  <p>8277 точек на одном экране превращаются в «конфетти». Поэтому карта масштабируется по-разному:</p>
+  <h2>Как пользоваться картой</h2>
   <ul class="bullets">
-    <li><strong>Дальний план</strong> — кластеры: кружки со счётчиком, цвет кольца — доминирующая
-      категория. Клик по кластеру плавно приближает.</li>
-    <li><strong>Средний зум</strong> — отдельные точки.</li>
-    <li><strong>Близкий зум</strong> — иконки типов: бункеры, аванпосты, магазины, вода, транспорт.</li>
+    <li><strong>Кластеры.</strong> На дальнем плане точки собраны в кружки со счётчиком — клик
+      приближает к группе, дальше видны отдельные точки.</li>
+    <li><strong>Фильтры.</strong> Слева 12 категорий и 111 типов с чекбоксами и счётчиками;
+      пресеты <code>ВСЁ · МЕСТА · ЛУТ · ТРАНСПОРТ · РАСТЕНИЯ</code> переключают набор одним кликом.</li>
+    <li><strong>Поиск.</strong> Введите «бункер», «колодец» или «аванпост» — останутся только
+      подходящие типы.</li>
+    <li><strong>Телепорт.</strong> Клик по точке → координаты и кнопка копирования
+      <code>#Teleport X Y Z</code>.</li>
   </ul>
-  <p>Колесо мыши зумит вокруг курсора, а не вокруг центра — место под курсором остаётся на месте.
-    Внизу слева — <strong>масштабная линейка</strong> в метрах и километрах: видно реальный размер
-    острова (около 15 км в поперечнике).</p>
-</section>
-
-<section class="section">
-  <h2>Фильтры и пресеты</h2>
-  <p>Слева панель фильтров: 16 категорий, 111 типов, чекбоксы со счётчиками, поиск по названию
-    и правый клик «только это». Состояние фильтров сохраняется между запусками.</p>
-  <p>Сверху — пресеты в один клик:</p>
-  <ul class="bullets">
-    <li><strong>ВСЁ</strong> — все 8277 точек.</li>
-    <li><strong>МЕСТА</strong> — бункеры, аванпосты, здания, места, квесты, лут, радиация (1876 точек).</li>
-    <li><strong>ЛУТ</strong> — только контейнеры и шкафы.</li>
-    <li><strong>ТРАНСПОРТ</strong> — спавны машин, лодок, мотоциклов (1969 точек).</li>
-    <li><strong>РАСТЕНИЯ</strong> — деревья, кусты, ягоды, грибы.</li>
-  </ul>
-</section>
-
-<section class="section">
-  <h2>Список групп точек</h2>
-  <p>Справа — список групп вида «Колодцы • C4»: тип плюс сектор. В нём есть поиск по типу и сектору,
-    а дальше:</p>
-  <ul class="bullets">
-    <li><strong>Клик</strong> — раскрываются точки группы с координатами.</li>
-    <li><strong>Клик по точке</strong> — карта центрируется, снизу карточка с телепортом.</li>
-    <li><strong>Двойной клик по группе</strong> — приближение к её габаритам.</li>
-    <li><strong>Правый клик</strong> — «только этот тип».</li>
-  </ul>
-</section>
-
-<section class="section">
-  <h2>Телепорт и команды</h2>
-  <p>Телепорт — это обычная команда <code>#Teleport X Y Z</code>, которую программа отправляет
-    в консоль администратора. Полный список команд и их аргументов —
-    на странице <a href="/commands.html">Админ-команды SCUM</a>.</p>
-  <p class="note">Спавн предмета «в выбранную точку» игра не поддерживает: <code>#SpawnItem</code>
-    не принимает координаты, предмет появляется у администратора. Это ограничение SCUM, а не программы.</p>
+  <p class="note">Карта работает в браузере и не требует установки. Те же точки, но с отправкой
+    команд в игру, есть в бесплатной программе Scum Warden для Windows.</p>
 </section>
 
 <section class="section cta">
-  <h2>Попробовать</h2>
-  <p>Карта, каталог, NPC и погода — в одной бесплатной программе для Windows.</p>
+  <h2>Телепорт — прямо из игры</h2>
+  <p>В программе клик по точке сразу отправляет <code>#Teleport</code> в консоль SCUM,
+    а ещё есть каталог предметов, меню NPC, пресеты, время и погода.</p>
   <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать Scum Warden</a>
 </section>
 
@@ -147,5 +143,7 @@
     SCUM и все игровые материалы принадлежат их правообладателям.</p>
 </footer>
 
+<script src="/assets/leaflet/leaflet.js"></script>
+<script src="/assets/map/map.js"></script>
 </body>
 </html>

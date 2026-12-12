@@ -345,3 +345,96 @@ details p { margin: 12px 0 2px; color: #cbb9aa; font-size: 15px; }
 .cmp-table tbody tr:hover { background: rgba(196, 98, 42, .06); }
 
 .page-head img { width: 100%; }
+
+/* ---------- интерактивная карта (map.html / en/map.html) ---------- */
+
+.map-section { max-width: 1320px; margin: 0 auto; padding: 40px 20px 0; }
+.map-section h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; }
+.map-section .lead { max-width: 70ch; }
+
+.map-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 12px; }
+.map-status { color: var(--muted); font-size: 14px; }
+.map-toggle { display: none; padding: 8px 14px; font-size: 14px; }
+
+.map-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; }
+
+.map-aside {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px;
+  max-height: 72vh; overflow: auto;
+}
+.map-aside.collapsed { display: none; }
+
+.map-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.map-presets button {
+  background: var(--bg-alt); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; letter-spacing: .4px;
+  cursor: pointer; font-weight: 600; transition: .15s;
+}
+.map-presets button:hover { color: var(--text); background: var(--card-hover); }
+.map-presets button.on { background: var(--accent); border-color: var(--accent); color: #fff8f2; }
+
+.map-cat { border-top: 1px solid rgba(58, 44, 35, .6); padding-top: 7px; margin-top: 7px; }
+.map-cat-head {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text);
+}
+.map-cat-head .cnt { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 12px; }
+.map-types { display: flex; flex-direction: column; gap: 3px; padding: 6px 0 0 4px; }
+.map-type {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #d8c8ba; cursor: pointer;
+}
+.map-type i { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(0,0,0,.45) inset; }
+.map-type input, .map-cat-head input { accent-color: var(--accent); margin: 0; }
+
+.map-canvas-wrap {
+  position: relative; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; background: #0f0b09; min-height: 340px;
+}
+#scmap { height: 72vh; min-height: 340px; width: 100%; background: #0f0b09; }
+.map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); z-index: 500; pointer-events: none;
+}
+.map-loading[hidden] { display: none; }
+
+.mp-cluster-wrap { background: none; border: 0; }
+.mp-cluster {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #12100e; font-weight: 700; font-size: 12px;
+  border: 2px solid rgba(0, 0, 0, .55);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(255, 255, 255, .12);
+  cursor: pointer;
+}
+.mp-cluster:hover { filter: brightness(1.15); }
+
+#map-search {
+  width: 100%; padding: 9px 12px; margin-bottom: 10px;
+  border-radius: 9px; border: 1px solid var(--line);
+  background: var(--bg-alt); color: var(--text); font-size: 14px;
+}
+
+.leaflet-container { background: #0f0b09; font: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #241b16; color: var(--text); border: 1px solid var(--line); }
+.leaflet-popup-content { margin: 12px 14px; font-size: 14px; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-bar a { background: var(--card); color: var(--text); border-bottom-color: var(--line); }
+.leaflet-bar a:hover { background: var(--card-hover); color: #fff; }
+
+.mp-pop b { font-size: 15px; }
+.mp-row { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.mp-coords { display: block; margin: 6px 0 8px; }
+.mp-copy {
+  width: 100%; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent);
+  color: #fff8f2; font-weight: 600; font-size: 13px;
+}
+.mp-copy:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+@media (max-width: 900px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .map-aside { order: 2; max-height: none; }
+  .map-toggle { display: inline-block; }
+  #scmap { height: 60vh; }
+}
