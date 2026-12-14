@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote server control for SCUM — SSA Bridge and RCON | Scum Warden</title>
+<meta name="description" content="How to control a SCUM server from Scum Warden without entering the game: step-by-step guides for SSA Bridge and RCON (ScumRcon) — installation, setup, connection, limits and security.">
+<link rel="canonical" href="https://scumwarden.ru/en/remote.html">
+<link rel="alternate" hreflang="ru" href="https://scumwarden.ru/remote.html">
+<link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/remote.html">
+<link rel="alternate" hreflang="x-default" href="https://scumwarden.ru/remote.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scum Warden">
+<meta property="og:title" content="Remote server control for SCUM — SSA Bridge and RCON">
+<meta property="og:description" content="Step by step: connecting a SCUM server to Scum Warden through SSA Bridge or RCON, what each transport can do and which errors happen.">
+<meta property="og:url" content="https://scumwarden.ru/en/remote.html">
+<meta property="og:image" content="https://scumwarden.ru/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Remote server control in Scum Warden">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remote server control for SCUM — SSA Bridge and RCON">
+<meta name="twitter:description" content="How to connect a SCUM server to Scum Warden through SSA Bridge or RCON.">
+<meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to set up remote SCUM server control in Scum Warden",
+  "description": "Connecting a SCUM server through SSA Bridge or RCON (ScumRcon), setup, limits and security.",
+  "totalTime": "PT15M",
+  "tool": [{ "@type": "HowToTool", "name": "Scum Warden 1.6.0" }, { "@type": "HowToTool", "name": "SCUM dedicated server with file access" }],
+  "step": [
+    { "@type": "HowToStep", "name": "Choose a transport", "text": "SSA Bridge can do more (spawn for a player, teleport); RCON is simpler and needs no scumsa.com account." },
+    { "@type": "HowToStep", "name": "SSA Bridge", "text": "Download SSA Bridge from scumsa.com, unpack into SCUM\\Binaries\\Win64, get a licence and enter the host and port from SSABridge.status.json." },
+    { "@type": "HowToStep", "name": "RCON", "text": "Download timeskip-scum-rcon, put the mod into the UE4SS mods folder, start ScumRcon.Server and enter the user:password value." },
+    { "@type": "HowToStep", "name": "Check", "text": "In the CONTROL tab press Refresh — the player list appears." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/en/"><img src="/assets/logo.png" alt="Scum Warden" width="40" height="40"><span>Scum Warden</span></a>
+  <nav class="site-nav">
+    <a href="/en/#features">Features</a>
+    <a href="/en/commands.html">Commands</a>
+    <a href="/en/install.html">Install</a>
+    <a href="/en/remote.html">Control</a>
+    <a href="/en/map.html">Map</a>
+  </nav>
+  <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Download</a>
+  <a class="btn" href="/remote.html" hreflang="ru" lang="ru">RU</a>
+</header>
+
+<main>
+
+<section class="section page-head">
+  <h1>Remote server control</h1>
+  <p class="lead">The <strong>CONTROL</strong> tab in Scum Warden lets you manage a SCUM server without entering the
+    game: see players, kick and ban, change time and weather, send announcements. There are two ways to connect —
+    <strong>SSA Bridge</strong> and <strong>RCON</strong>. Below: which one to choose, how to install it, and what
+    not to forget about security.</p>
+</section>
+
+<section class="section">
+  <h2>What CONTROL can do</h2>
+  <ul class="bullets">
+    <li><strong>Player list</strong> — who is on the server right now.</li>
+    <li><strong>Kick and ban</strong> — for the selected player; ban and unban by SteamID64 also work for an offline player.</li>
+    <li><strong>Chat announcement</strong> — to every player on the server.</li>
+    <li><strong>Spawn an item for the selected player and teleport</strong> (“TO PLAYER” / “TO ME”) — SSA Bridge only.</li>
+    <li><strong>RCON terminal</strong> — a field for any admin command and its reply (available in both modes).</li>
+    <li><strong>Auto refresh</strong> — the player list refreshes every 5 seconds.</li>
+  </ul>
+  <p class="note">Remote control is optional. Without a connection Scum Warden works as usual: catalog, map, NPC,
+    presets, commands to type into the game.</p>
+</section>
+
+<section class="section">
+  <h2>SSA Bridge or RCON — which one</h2>
+  <div class="table-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr><th>What</th><th>SSA Bridge</th><th>RCON (ScumRcon mod)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>What it is</td><td>A scumsa.com server mod that talks TCP with the app.</td><td>Standard Source RCON; the game side is the ScumRcon mod.</td></tr>
+        <tr><td>Default port</td><td><code>27717</code> — check <code>SSABridge.status.json</code> for the current one</td><td><code>28015</code></td></tr>
+        <tr><td>Login</td><td>Token, when one is set in <code>SSABridge.config.json</code></td><td>Password as <code>user:password</code></td></tr>
+        <tr><td>Player list</td><td>With coordinates</td><td>Name and SteamID</td></tr>
+        <tr><td>Kick, ban, chat</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+        <tr><td>Spawn an item for a player</td><td class="yes">yes</td><td class="no">no</td></tr>
+        <tr><td>Teleport</td><td class="yes">yes</td><td class="no">no</td></tr>
+        <tr><td>Account, licence</td><td>Free scumsa.com account required</td><td class="no">not required</td></tr>
+        <tr><td>Encryption</td><td class="no">no</td><td class="no">no</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">In short: if you need spawn-for-player or teleport, take SSA Bridge. If the player list, kick, ban
+    and commands are enough, RCON is simpler: no accounts or licences.</p>
+</section>
+
+<section class="section">
+  <h2>SSA Bridge — step by step</h2>
+  <ol class="steps">
+    <li><strong>Your own server with file access.</strong> You need a SCUM dedicated server whose folder you can
+      put the mod into. A panel-only rental will not work.</li>
+    <li><strong>Install.</strong> Download SSA Bridge from <a href="https://scumsa.com" rel="nofollow">scumsa.com</a>
+      (Bridge section) and unpack the archive into <code>SCUM\Binaries\Win64</code>.</li>
+    <li><strong>First start.</strong> Start the server once — <code>Mods\SSABridge\SSABridge.status.json</code>
+      appears with <code>machineId</code> and <code>port</code>.</li>
+    <li><strong>Licence.</strong> On scumsa.com open your account → Servers → add the server. Then either paste the
+      <code>machineId</code> and download <code>SSABridge.license</code> into <code>Mods\SSABridge</code>, or put
+      <code>clientId</code> and <code>clientSecret</code> into <code>SSABridge.config.json</code>. Without a
+      licence the bridge answers <code>status</code> only.</li>
+    <li><strong>Connect in the app.</strong> CONTROL tab → SSA BRIDGE → host <code>127.0.0.1</code> (server on this
+      PC) or the server IP → port from <code>status.json</code> (default <code>27717</code>) → token if set →
+      “CONNECT”.</li>
+    <li><strong>Check.</strong> Press “REFRESH” — the player list should appear. The “HOW TO ENABLE?” button in
+      the app shows the same steps.</li>
+  </ol>
+  <p class="note">On the free licence players see one SSA Bridge line in chat when they join; the paid one removes
+    it. For a remote server open the bridge port (or use a VPN) and make sure to set <code>token</code> in
+    <code>SSABridge.config.json</code>. The bridge port may differ from 27717 when the default is taken — use the
+    value from <code>status.json</code>.</p>
+</section>
+
+<section class="section">
+  <h2>RCON — step by step (ScumRcon mod)</h2>
+  <ol class="steps">
+    <li><strong>What you need.</strong> A SCUM dedicated server with file access, UE4SS (the same one SSA Bridge
+      uses) and .NET 8 on the machine that will run the RCON server — on the server itself if you have RDP/console,
+      or on a nearby PC.</li>
+    <li><strong>Download.</strong> The project
+      <a href="https://github.com/AndreyGladchenko/timeskip-scum-rcon" rel="nofollow">timeskip-scum-rcon</a>
+      (GitHub, MIT): a .NET 8 RCON server and a UE4SS game mod.</li>
+    <li><strong>Game mod.</strong> Copy the <code>mods\ScumRcon</code> folder into the UE4SS mods folder:
+      <code>SCUM\Binaries\Win64\ue4ss\Mods</code> (or <code>Win64\Mods</code> when UE4SS is installed flat).
+      The folder already has <code>enabled.txt</code> — the mod loads by itself.</li>
+    <li><strong>Server setup.</strong> In <code>config\rcon.json</code> check <code>port</code> (<code>28015</code>),
+      <code>ipAllowlist</code> (<code>127.0.0.1</code> or your IP) and choose the bridge:
+      <code>bridge.mode = "File"</code> — two existing folders for commands and responses, or <code>"Tcp"</code> —
+      <code>127.0.0.1:28016</code> with a secret.</li>
+    <li><strong>Bridge paths.</strong> With File mode the folders must match the mod. By default the mod looks into
+      <code>ue4ss\Mods\ScumRcon\bridge</code>; when UE4SS is flat set in <code>main.lua</code> the line
+      <code>RCON_BRIDGE_DIR = "Mods\\ScumRcon\\bridge"</code>.</li>
+    <li><strong>First start of the RCON server.</strong> Start <code>ScumRcon.Server</code> — it creates the config
+      and prints a password once as <code>admin:…</code>. Edit the file and start it again.</li>
+    <li><strong>Connect in the app.</strong> CONTROL → RCON → host, port <code>28015</code>, password
+      <code>user:password</code> (for example <code>admin:yourpassword</code>) → “CONNECT”.</li>
+  </ol>
+  <p class="note"><strong>RCON limits:</strong> no spawn-for-player and no teleport — those buttons are disabled;
+    game commands only run while an admin is online; the game reply text is not returned yet (the answer is
+    “Executed: …”). If after a SCUM update the mod stopped sending <code>say</code> (<code>UFunction expected N
+    parameters</code>), Scum Warden sends the announcement itself through the stock game command
+    <code>#Announce</code>.</p>
+</section>
+
+<section class="section">
+  <h2>What about a rented server?</h2>
+  <ul class="bullets">
+    <li><strong>You need file access</strong> to the server (FTP/SFTP or a file manager in the panel): the mod goes
+      into the game folder. A web-panel-only rental without file access will not work.</li>
+    <li><strong>SSA Bridge</strong> lives inside the game — no separate process to run.</li>
+    <li><strong>For RCON</strong> <code>ScumRcon.Server</code> has to run somewhere: on the server itself (RDP/
+      console needed) or on your PC next to it through a tunnel.</li>
+    <li>When connecting from outside, do it through a VPN or SSH tunnel, not an open port.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Security</h2>
+  <ul class="bullets">
+    <li><strong>Both transports send data unencrypted.</strong> The password, token and commands travel over the
+      network in plain text — both for SSA Bridge and RCON.</li>
+    <li>Use remote control only on your own PC (<code>127.0.0.1</code>), in your own local network or through a
+      VPN/SSH tunnel.</li>
+    <li><strong>Do not expose ports 27717 and 28015 to the open internet.</strong> For remote access use a VPN;
+      in RCON also restrict <code>ipAllowlist</code> to your IP.</li>
+    <li>ScumRcon has brute-force protection: after several failed attempts the login is blocked temporarily
+      (configurable in <code>config\rcon.json</code>).</li>
+    <li>Passwords are not written to the app log, and the password/token field is masked in the window.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>If something does not work</h2>
+
+  <details>
+    <summary>“connection failed” — it does not connect</summary>
+    <p>Check the host and port, that the server and the mod are running, and that the firewall does not block the
+      port. For SSA Bridge take the port from <code>SSABridge.status.json</code> — it may not be 27717.</p>
+  </details>
+
+  <details>
+    <summary>“RCON rejected the password”</summary>
+    <p>The RCON password is <code>user:password</code>: ScumRcon uses <code>admin:yourpassword</code>, printed once
+      on the server's first start. After several failures the login is blocked temporarily.</p>
+  </details>
+
+  <details>
+    <summary>“The game bridge is unavailable”</summary>
+    <p>The game mod is not loaded. Check that the <code>ScumRcon</code> folder is in the UE4SS mods folder and that
+      the SCUM server is running.</p>
+  </details>
+
+  <details>
+    <summary>“Cannot write to the game's command folder”</summary>
+    <p>The RCON server cannot write into the commands folder from <code>config\rcon.json</code>. Check that the
+      folder exists, the path is absolute and the process has write rights.</p>
+  </details>
+
+  <details>
+    <summary>“The game did not pick up the command”</summary>
+    <p>The mod is not reading the same folder. Compare <code>bridge.commandsDirectory</code> and
+      <code>responsesDirectory</code> in the config with <code>RCON_BRIDGE_DIR</code> in the mod's
+      <code>main.lua</code>.</p>
+  </details>
+
+  <details>
+    <summary>“UFunction expected 7 parameters, received 6”</summary>
+    <p>This is a ScumRcon mod error: after a SCUM update the chat function changed its parameter count. Update the
+      mod; in Scum Warden the announcement goes through the stock <code>#Announce</code> command in that case.</p>
+  </details>
+
+  <details>
+    <summary>“SPAWN”, “TO PLAYER”, “TO ME” buttons are grey</summary>
+    <p>You are in RCON mode — those features exist only in SSA Bridge. Switch the transport at the top of the tab.</p>
+  </details>
+</section>
+
+<section class="section cta">
+  <h2>Download</h2>
+  <p>Installer and portable archive, the latest version is in Releases.</p>
+  <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Download Scum Warden</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">An offline admin tool for SCUM.<br>© 2026</p></div>
+    <div><p class="footer-title">Links</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
+      <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
+      <a href="https://lolka.gg/19FuuUKIO">Community in Lolka</a></p></div>
+    <div><p class="footer-title">Contact</p><p class="muted">ScumWardenfeedback@yandex.ru</p></div>
+  </div>
+  <p class="disclaimer">Scum Warden is not affiliated with Gamepires, Jagex or Devolver Digital.
+    SCUM and all game materials belong to their respective owners.</p>
+</footer>
+
+</body>
+</html>

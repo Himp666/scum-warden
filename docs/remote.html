@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Удалённое управление сервером SCUM — SSA Bridge и RCON | Scum Warden</title>
+<meta name="description" content="Как управлять сервером SCUM из Scum Warden без входа в игру: пошаговые инструкции по SSA Bridge и RCON (ScumRcon) — установка, настройка, подключение, ограничения и безопасность.">
+<link rel="canonical" href="https://scumwarden.ru/remote.html">
+<link rel="alternate" hreflang="ru" href="https://scumwarden.ru/remote.html">
+<link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/remote.html">
+<link rel="alternate" hreflang="x-default" href="https://scumwarden.ru/remote.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scum Warden">
+<meta property="og:title" content="Удалённое управление сервером SCUM — SSA Bridge и RCON">
+<meta property="og:description" content="Пошагово: как подключить сервер SCUM к Scum Warden через SSA Bridge или RCON, что умеет каждый способ и какие ошибки бывают.">
+<meta property="og:url" content="https://scumwarden.ru/remote.html">
+<meta property="og:image" content="https://scumwarden.ru/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Удалённое управление сервером SCUM в Scum Warden">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Удалённое управление сервером SCUM — SSA Bridge и RCON">
+<meta name="twitter:description" content="Как подключить сервер SCUM к Scum Warden через SSA Bridge или RCON.">
+<meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Как настроить удалённое управление сервером SCUM в Scum Warden",
+  "description": "Подключение сервера SCUM через SSA Bridge или RCON (ScumRcon), настройка, ограничения и безопасность.",
+  "totalTime": "PT15M",
+  "tool": [{ "@type": "HowToTool", "name": "Scum Warden 1.6.0" }, { "@type": "HowToTool", "name": "Выделенный сервер SCUM с доступом к файлам" }],
+  "step": [
+    { "@type": "HowToStep", "name": "Выбрать способ", "text": "SSA Bridge умеет больше (спавн на игрока, телепорт), RCON проще и не требует аккаунта scumsa.com." },
+    { "@type": "HowToStep", "name": "SSA Bridge", "text": "Скачать SSA Bridge с scumsa.com, распаковать в SCUM\\Binaries\\Win64, получить лицензию и ввести хост и порт из SSABridge.status.json." },
+    { "@type": "HowToStep", "name": "RCON", "text": "Скачать timeskip-scum-rcon, положить мод в папку модов UE4SS, запустить ScumRcon.Server и ввести пароль вида user:password." },
+    { "@type": "HowToStep", "name": "Проверить", "text": "Во вкладке КОНТРОЛЬ нажать «Обновить» — появится список игроков." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Scum Warden" width="40" height="40"><span>Scum Warden</span></a>
+  <nav class="site-nav">
+    <a href="/#features">Возможности</a>
+    <a href="/commands.html">Команды</a>
+    <a href="/install.html">Установка</a>
+    <a href="/remote.html">Контроль</a>
+    <a href="/map.html">Карта</a>
+  </nav>
+  <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать</a>
+  <a class="btn" href="/en/remote.html" hreflang="en" lang="en">EN</a>
+</header>
+
+<main>
+
+<section class="section page-head">
+  <h1>Удалённое управление сервером</h1>
+  <p class="lead">Вкладка <strong>КОНТРОЛЬ</strong> в Scum Warden позволяет управлять сервером SCUM, не заходя в игру:
+    видеть игроков, кикать и банить, менять время и погоду, отправлять объявления. Подключение бывает двух видов —
+    <strong>SSA Bridge</strong> и <strong>RCON</strong>. Ниже — что выбрать, как поставить и что не забыть про безопасность.</p>
+</section>
+
+<section class="section">
+  <h2>Что умеет КОНТРОЛЬ</h2>
+  <ul class="bullets">
+    <li><strong>Список игроков</strong> — кто сейчас на сервере.</li>
+    <li><strong>Кик и бан</strong> — по выбранному игроку; бан и разбан по SteamID64 работает и для офлайн-игрока.</li>
+    <li><strong>Объявление в чат</strong> — всем игрокам сервера.</li>
+    <li><strong>Спавн предмета выбранному игроку и телепорт</strong> («К ИГРОКУ» / «КО МНЕ») — только через SSA Bridge.</li>
+    <li><strong>RCON-терминал</strong> — поле для любой админ-команды и её ответа (есть в обоих режимах).</li>
+    <li><strong>Автообновление</strong> — список игроков обновляется каждые 5 секунд.</li>
+  </ul>
+  <p class="note">Удалённое управление — необязательная часть. Без подключения Scum Warden работает как обычно:
+    каталог, карта, NPC, пресеты, команды для ввода в игру.</p>
+</section>
+
+<section class="section">
+  <h2>SSA Bridge или RCON — что выбрать</h2>
+  <div class="table-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Что</th><th>SSA Bridge</th><th>RCON (мод ScumRcon)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Что это</td><td>Серверный мод scumsa.com, общается с программой по TCP.</td><td>Стандартный Source RCON; игровую часть обеспечивает мод ScumRcon.</td></tr>
+        <tr><td>Порт по умолчанию</td><td><code>27717</code> — актуальный смотрите в <code>SSABridge.status.json</code></td><td><code>28015</code></td></tr>
+        <tr><td>Вход</td><td>Токен, если он задан в <code>SSABridge.config.json</code></td><td>Пароль вида <code>user:password</code></td></tr>
+        <tr><td>Список игроков</td><td>С координатами</td><td>Имя и SteamID</td></tr>
+        <tr><td>Кик, бан, чат</td><td class="yes">да</td><td class="yes">да</td></tr>
+        <tr><td>Спавн предмета игроку</td><td class="yes">да</td><td class="no">нет</td></tr>
+        <tr><td>Телепорт</td><td class="yes">да</td><td class="no">нет</td></tr>
+        <tr><td>Аккаунт, лицензия</td><td>Нужен бесплатный аккаунт scumsa.com</td><td class="no">не нужны</td></tr>
+        <tr><td>Шифрование</td><td class="no">нет</td><td class="no">нет</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Короче: нужен спавн на игрока или телепорт — берите SSA Bridge. Достаточно списка игроков,
+    кика, бана и команд — RCON проще: без аккаунтов и лицензий.</p>
+</section>
+
+<section class="section">
+  <h2>SSA Bridge — пошагово</h2>
+  <ol class="steps">
+    <li><strong>Свой сервер с доступом к файлам.</strong> Нужен выделенный сервер SCUM, в папку которого
+      можно положить мод. Аренда только с веб-панелью не подойдёт.</li>
+    <li><strong>Установка.</strong> Скачайте SSA Bridge на <a href="https://scumsa.com" rel="nofollow">scumsa.com</a>
+      (раздел Bridge) и распакуйте архив в <code>SCUM\Binaries\Win64</code>.</li>
+    <li><strong>Первый запуск.</strong> Запустите сервер один раз — появится файл
+      <code>Mods\SSABridge\SSABridge.status.json</code>, в нём <code>machineId</code> и <code>port</code>.</li>
+    <li><strong>Лицензия.</strong> На scumsa.com откройте аккаунт → «Серверы» → добавьте сервер. Дальше либо
+      вставьте <code>machineId</code> и скачайте <code>SSABridge.license</code> в <code>Mods\SSABridge</code>,
+      либо пропишите <code>clientId</code> и <code>clientSecret</code> в <code>SSABridge.config.json</code>.
+      Без лицензии бридж отвечает только на <code>status</code>.</li>
+    <li><strong>Подключение в программе.</strong> Вкладка КОНТРОЛЬ → SSA BRIDGE → хост <code>127.0.0.1</code>
+      (если сервер на этом ПК) или IP сервера → порт из <code>status.json</code> (по умолчанию <code>27717</code>) →
+      токен, если задан → «ПОДКЛЮЧИТЬСЯ».</li>
+    <li><strong>Проверка.</strong> Нажмите «ОБНОВИТЬ» — должен появиться список игроков. Кнопка
+      «КАК ЭТО ВКЛЮЧИТЬ?» в программе показывает эти же шаги.</li>
+  </ol>
+  <p class="note">На бесплатной лицензии игроки видят в чате при заходе одну строку SSA Bridge;
+    платная её убирает. Если сервер удалённый, откройте порт бриджа (или используйте VPN) и обязательно
+    задайте <code>token</code> в <code>SSABridge.config.json</code>. Порт бриджа может отличаться от 27717,
+    если стандартный уже занят — берите значение из <code>status.json</code>.</p>
+</section>
+
+<section class="section">
+  <h2>RCON — пошагово (мод ScumRcon)</h2>
+  <ol class="steps">
+    <li><strong>Что нужно.</strong> Выделенный сервер SCUM с доступом к файлам, UE4SS (тот же, что для
+      SSA Bridge) и .NET 8 на машине, где будет работать RCON-сервер — на самом сервере, если есть
+      RDP/консоль, или на ПК рядом.</li>
+    <li><strong>Скачать.</strong> Проект
+      <a href="https://github.com/AndreyGladchenko/timeskip-scum-rcon" rel="nofollow">timeskip-scum-rcon</a>
+      (GitHub, лицензия MIT): RCON-сервер на .NET 8 и игровой UE4SS-мод.</li>
+    <li><strong>Игровой мод.</strong> Скопируйте папку <code>mods\ScumRcon</code> в папку модов UE4SS:
+      <code>SCUM\Binaries\Win64\ue4ss\Mods</code> (или <code>Win64\Mods</code>, если UE4SS поставлен
+      «плоско»). Рядом в папке уже есть <code>enabled.txt</code> — мод загрузится сам.</li>
+    <li><strong>Настройка сервера.</strong> В <code>config\rcon.json</code> проверьте <code>port</code>
+      (<code>28015</code>), <code>ipAllowlist</code> (<code>127.0.0.1</code> или ваш IP) и выберите мост:
+      <code>bridge.mode = "File"</code> — две существующие папки для команд и ответов, или
+      <code>"Tcp"</code> — <code>127.0.0.1:28016</code> с секретом.</li>
+    <li><strong>Пути моста.</strong> При выборе File папки должны совпадать с модом. По умолчанию мод смотрит
+      в <code>ue4ss\Mods\ScumRcon\bridge</code>; при «плоском» UE4SS пропишите в <code>main.lua</code>
+      строку <code>RCON_BRIDGE_DIR = "Mods\\ScumRcon\\bridge"</code>.</li>
+    <li><strong>Первый запуск сервера RCON.</strong> Запустите <code>ScumRcon.Server</code> — он создаст
+      конфиг и один раз напечатает пароль в виде <code>admin:…</code>. Настройте файл и запустите снова.</li>
+    <li><strong>Подключение в программе.</strong> КОНТРОЛЬ → RCON → хост, порт <code>28015</code>, пароль
+      <code>user:password</code> (например <code>admin:вашпароль</code>) → «ПОДКЛЮЧИТЬСЯ».</li>
+  </ol>
+  <p class="note"><strong>Ограничения RCON:</strong> спавна на игрока и телепорта нет — кнопки в программе
+    погашены; игровые команды выполняются, только когда на сервере онлайн админ; текст ответа игры мод пока
+    не возвращает (в ответе будет «Executed: …»). Если после обновления SCUM мод перестал отправлять
+    <code>say</code> (<code>UFunction expected N parameters</code>), Scum Warden сам отправит объявление
+    штатной игровой командой <code>#Announce</code>.</p>
+</section>
+
+<section class="section">
+  <h2>А если сервер арендованный?</h2>
+  <ul class="bullets">
+    <li><strong>Нужен доступ к файлам</strong> сервера (FTP/SFTP или файловый менеджер в панели): мод
+      кладётся в папку игры. Аренда только с веб-панелью без доступа к файлам не подойдёт.</li>
+    <li><strong>SSA Bridge</strong> живёт внутри игры — свой процесс запускать не нужно.</li>
+    <li><strong>Для RCON</strong> где-то должен работать <code>ScumRcon.Server</code>: на самом сервере
+      (нужен RDP/консоль) или на вашем ПК рядом через туннель.</li>
+    <li>Если подключаетесь извне — делайте это через VPN или SSH-туннель, а не открытым портом.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Безопасность</h2>
+  <ul class="bullets">
+    <li><strong>Оба способа передают данные без шифрования.</strong> Пароль, токен и команды идут по сети
+      открытым текстом — и у SSA Bridge, и у RCON.</li>
+    <li>Используйте удалённое управление только на своём ПК (<code>127.0.0.1</code>), в своей локальной сети
+      или через VPN/SSH-туннель.</li>
+    <li><strong>Не выставляйте порты 27717 и 28015 в открытый интернет.</strong> Для удалённого подключения —
+      VPN; в RCON дополнительно ограничьте <code>ipAllowlist</code> своим IP.</li>
+    <li>У ScumRcon есть защита от подбора: после нескольких неудачных попыток логин временно блокируется
+      (настраивается в <code>config\rcon.json</code>).</li>
+    <li>Пароли не пишутся в лог программы, а в окне поле пароля и токена скрыто.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Если что-то не работает</h2>
+
+  <details>
+    <summary>«нет связи» — не подключается</summary>
+    <p>Проверьте хост и порт, запущен ли сервер и мод, не блокирует ли порт брандмауэр. Для SSA Bridge порт
+      берите из <code>SSABridge.status.json</code> — он может быть не 27717.</p>
+  </details>
+
+  <details>
+    <summary>«RCON отклонил пароль»</summary>
+    <p>Пароль RCON — это <code>user:password</code>: у ScumRcon логин <code>admin:вашпароль</code>, который
+      печатается один раз при первом запуске сервера. После нескольких ошибок логин временно блокируется.</p>
+  </details>
+
+  <details>
+    <summary>«The game bridge is unavailable»</summary>
+    <p>Игровой мод не загружен. Проверьте, что папка <code>ScumRcon</code> лежит в папке модов UE4SS,
+      и что сервер SCUM запущен.</p>
+  </details>
+
+  <details>
+    <summary>«Cannot write to the game's command folder»</summary>
+    <p>RCON-сервер не может писать в папку команд из <code>config\rcon.json</code>. Проверьте, что папка
+      существует, путь абсолютный и у процесса есть права записи.</p>
+  </details>
+
+  <details>
+    <summary>«The game did not pick up the command»</summary>
+    <p>Мод не читает ту же папку. Сверьте <code>bridge.commandsDirectory</code> и <code>responsesDirectory</code>
+      в конфиге с <code>RCON_BRIDGE_DIR</code> в <code>main.lua</code> мода.</p>
+  </details>
+
+  <details>
+    <summary>«UFunction expected 7 parameters, received 6»</summary>
+    <p>Это ошибка мода ScumRcon: после обновления SCUM у функции чата изменилось число параметров.
+      Обновите мод; в Scum Warden объявление в этом случае уходит штатной командой <code>#Announce</code>.</p>
+  </details>
+
+  <details>
+    <summary>Кнопки «ЗАСПАВНИТЬ», «К ИГРОКУ», «КО МНЕ» серые</summary>
+    <p>Вы в режиме RCON — эти возможности есть только у SSA Bridge. Переключите транспорт вверху вкладки.</p>
+  </details>
+</section>
+
+<section class="section cta">
+  <h2>Скачать</h2>
+  <p>Установщик и портативный архив, последняя версия — в разделе Releases.</p>
+  <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать Scum Warden</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div><p class="footer-brand">Scum Warden</p><p class="muted">Офлайн-инструмент администратора SCUM.<br>© 2026</p></div>
+    <div><p class="footer-title">Ссылки</p><p><a href="https://github.com/Himp666/scum-warden">GitHub</a><br>
+      <a href="https://github.com/Himp666/scum-warden/releases">Releases</a><br>
+      <a href="https://lolka.gg/19FuuUKIO">Сообщество в Lolka</a></p></div>
+    <div><p class="footer-title">Связь</p><p class="muted">ScumWardenfeedback@yandex.ru</p></div>
+  </div>
+  <p class="disclaimer">Scum Warden не связан с Gamepires, Jagex или Devolver Digital.
+    SCUM и все игровые материалы принадлежат их правообладателям.</p>
+</footer>
+
+</body>
+</html>
