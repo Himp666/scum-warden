@@ -58,6 +58,9 @@ code {
   border-bottom: 1px solid var(--line);
 }
 
+/* На странице карты шапка остаётся на своём месте наверху и не накрывает карту при прокрутке. */
+body.map-page .site-header { position: static; }
+
 .brand {
   display: flex;
   align-items: center;
