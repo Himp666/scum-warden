@@ -286,6 +286,7 @@ certutil -hashfile ScumWarden_Setup_v1.7.0.exe SHA256
 ## Обратная связь
 
 - Сообщество в Lolka: **https://lolka.gg/19FuuUKIO** — там разбор проблем, идеи и анонсы
+- Сообщество в Discord: **https://discord.gg/E4aD5sduza** — те же каналы, правила и информация
 - Почта: **ScumWardenfeedback@yandex.ru**
 - Ошибки и предложения: [Issues](../../issues)
 
