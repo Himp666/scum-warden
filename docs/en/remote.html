@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remote server control for SCUM — SSA Bridge and RCON | Scum Warden</title>
-<meta name="description" content="How to control a SCUM server from Scum Warden without entering the game: step-by-step guides for SSA Bridge and RCON (ScumRcon) — installation, setup, connection, limits and security.">
+<title>Remote server control for SCUM — SSA Bridge and RCON</title>
+<meta name="description" content="How to control a SCUM server from Scum Warden without entering the game: SSA Bridge and RCON setup, connection, limits and security.">
 <link rel="canonical" href="https://scumwarden.ru/en/remote.html">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/remote.html">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/remote.html">
@@ -34,7 +34,7 @@
   "name": "How to set up remote SCUM server control in Scum Warden",
   "description": "Connecting a SCUM server through SSA Bridge or RCON (ScumRcon), setup, limits and security.",
   "totalTime": "PT15M",
-  "tool": [{ "@type": "HowToTool", "name": "Scum Warden 1.6.0" }, { "@type": "HowToTool", "name": "SCUM dedicated server with file access" }],
+  "tool": [{ "@type": "HowToTool", "name": "Scum Warden 1.7.0" }, { "@type": "HowToTool", "name": "SCUM dedicated server with file access" }],
   "step": [
     { "@type": "HowToStep", "name": "Choose a transport", "text": "SSA Bridge can do more (spawn for a player, teleport); RCON is simpler and needs no scumsa.com account." },
     { "@type": "HowToStep", "name": "SSA Bridge", "text": "Download SSA Bridge from scumsa.com, unpack into SCUM\\Binaries\\Win64, get a licence and enter the host and port from SSABridge.status.json." },
@@ -77,6 +77,7 @@
     <li><strong>Chat announcement</strong> — to every player on the server.</li>
     <li><strong>Spawn an item for the selected player and teleport</strong> (“TO PLAYER” / “TO ME”) — SSA Bridge only.</li>
     <li><strong>RCON terminal</strong> — a field for any admin command and its reply (available in both modes).</li>
+    <li><strong>Custom commands with remote sending:</strong> in the Custom commands section pick RCON or SSA Bridge as the target, and the command goes through the same connection opened in Control.</li>
     <li><strong>Auto refresh</strong> — the player list refreshes every 5 seconds.</li>
   </ul>
   <p class="note">Remote control is optional. Without a connection Scum Warden works as usual: catalog, map, NPC,

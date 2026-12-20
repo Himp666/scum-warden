@@ -182,6 +182,31 @@ body.map-page .site-header { position: static; }
 .card h3 { margin: 0 0 8px; font-size: 19px; }
 .card p { margin: 0; color: #cbb9aa; font-size: 15px; }
 
+/* ---------- что нового в релизе ---------- */
+
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.release-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.release-item .tag {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--accent-hover);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.release-item h3 { margin: 0 0 6px; font-size: 18px; }
+.release-item p { margin: 0; color: #cbb9aa; font-size: 14px; }
+
 /* ---------- галерея ---------- */
 
 .shots {

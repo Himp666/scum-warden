@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Удалённое управление сервером SCUM — SSA Bridge и RCON | Scum Warden</title>
-<meta name="description" content="Как управлять сервером SCUM из Scum Warden без входа в игру: пошаговые инструкции по SSA Bridge и RCON (ScumRcon) — установка, настройка, подключение, ограничения и безопасность.">
+<title>Удалённое управление сервером SCUM — SSA Bridge и RCON</title>
+<meta name="description" content="Как управлять сервером SCUM из Scum Warden без входа в игру: настройка SSA Bridge и RCON (ScumRcon), подключение, ограничения и безопасность.">
 <link rel="canonical" href="https://scumwarden.ru/remote.html">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/remote.html">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/remote.html">
@@ -34,7 +34,7 @@
   "name": "Как настроить удалённое управление сервером SCUM в Scum Warden",
   "description": "Подключение сервера SCUM через SSA Bridge или RCON (ScumRcon), настройка, ограничения и безопасность.",
   "totalTime": "PT15M",
-  "tool": [{ "@type": "HowToTool", "name": "Scum Warden 1.6.0" }, { "@type": "HowToTool", "name": "Выделенный сервер SCUM с доступом к файлам" }],
+  "tool": [{ "@type": "HowToTool", "name": "Scum Warden 1.7.0" }, { "@type": "HowToTool", "name": "Выделенный сервер SCUM с доступом к файлам" }],
   "step": [
     { "@type": "HowToStep", "name": "Выбрать способ", "text": "SSA Bridge умеет больше (спавн на игрока, телепорт), RCON проще и не требует аккаунта scumsa.com." },
     { "@type": "HowToStep", "name": "SSA Bridge", "text": "Скачать SSA Bridge с scumsa.com, распаковать в SCUM\\Binaries\\Win64, получить лицензию и ввести хост и порт из SSABridge.status.json." },
@@ -76,6 +76,7 @@
     <li><strong>Объявление в чат</strong> — всем игрокам сервера.</li>
     <li><strong>Спавн предмета выбранному игроку и телепорт</strong> («К ИГРОКУ» / «КО МНЕ») — только через SSA Bridge.</li>
     <li><strong>RCON-терминал</strong> — поле для любой админ-команды и её ответа (есть в обоих режимах).</li>
+    <li><strong>Свои команды с удалённой отправкой:</strong> в разделе «Свои команды» можно выбрать цель RCON или SSA Bridge — команда уйдёт через это же подключение из «Контроля».</li>
     <li><strong>Автообновление</strong> — список игроков обновляется каждые 5 секунд.</li>
   </ul>
   <p class="note">Удалённое управление — необязательная часть. Без подключения Scum Warden работает как обычно:

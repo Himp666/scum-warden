@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scum Warden — админ-инструмент SCUM: карта, предметы, NPC</title>
-<meta name="description" content="Бесплатный офлайн-инструмент для админов SCUM: каталог 3081 предмета, карта острова с 8277 точками и телепортом, меню NPC, пресеты, время и погода.">
+<meta name="description" content="Бесплатный офлайн-инструмент для админов SCUM: 3068 предметов, карта с 8277 точками, меню NPC, пресеты, свои команды для модовых серверов, время и погода.">
 <link rel="canonical" href="https://scumwarden.ru/">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scum Warden">
 <meta property="og:title" content="Scum Warden — офлайн-инструмент администратора SCUM">
-<meta property="og:description" content="3081 предмет, карта острова с 8277 точками и телепортом, меню NPC, пресеты, время и погода. Бесплатно, без интернета и без вмешательства в файлы игры.">
+<meta property="og:description" content="3068 предметов, карта острова с 8277 точками и телепортом, меню NPC, пресеты, свои команды, время и погода. Бесплатно, офлайн, без вмешательства в файлы игры.">
 <meta property="og:url" content="https://scumwarden.ru/">
 <meta property="og:image" content="https://scumwarden.ru/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scum Warden — офлайн-инструмент администратора SCUM">
-<meta name="twitter:description" content="3081 предмет, карта 8277 точек, NPC, пресеты, время и погода. Бесплатно, офлайн.">
+<meta name="twitter:description" content="3068 предметов, карта 8277 точек, NPC, пресеты, свои команды, время и погода. Бесплатно, офлайн.">
 <meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
@@ -38,10 +38,10 @@
   "operatingSystem": "Windows 10, Windows 11",
   "url": "https://scumwarden.ru/",
   "downloadUrl": "https://github.com/Himp666/scum-warden/releases/latest",
-  "softwareVersion": "1.6.0",
+  "softwareVersion": "1.7.0",
   "inLanguage": "ru",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
-  "description": "Офлайн-инструмент администратора SCUM: каталог предметов с иконками, карта острова с телепортом, меню NPC, пресеты, управление временем и погодой."
+  "description": "Офлайн-инструмент администратора SCUM: каталог предметов с иконками, карта острова с телепортом, меню NPC, пресеты, конструктор своих команд для модовых серверов, управление временем и погодой."
 }
 </script>
 </head>
@@ -70,9 +70,9 @@
   <div class="hero-text">
     <p class="eyebrow">Windows 10/11 · .NET 4.8 · бесплатно · офлайн</p>
     <h1>Scum Warden — инструмент администратора SCUM</h1>
-    <p class="lead">Каталог предметов с иконками, карта острова с телепортом, меню NPC, пресеты, погода
-      и 247 админ-команд с автозаполнением аргументов — в одном окне. Работает без интернета,
-      не трогает файлы игры и не требует модов.</p>
+    <p class="lead">Каталог из 3068 предметов с иконками, карта острова с телепортом, меню NPC, пресеты,
+      погода, 247 админ-команд с автозаполнением аргументов и конструктор своих команд для модовых
+      серверов — в одном окне. Работает без интернета и не трогает файлы игры.</p>
     <div class="hero-actions">
       <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Скачать для Windows</a>
       <a class="btn" href="https://github.com/Himp666/scum-warden">GitHub</a>
@@ -84,6 +84,37 @@
   </div>
 </section>
 
+<section id="new" class="section">
+  <h2>Что нового в 1.7.0</h2>
+  <div class="release-grid">
+    <article class="release-item">
+      <span class="tag">Интерфейс</span>
+      <h3>Новый вид и «Пульт»</h3>
+      <p>Окно тянется за края и углы и разворачивается на рабочую область. На «Главной» — HUD
+        и четыре плитки, у карты — кнопки масштаба и скрытия панелей, настройки открываются прямо
+        в основном окне. Переходы стали плавными, их можно выключить.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Команды</span>
+      <h3>Свои команды</h3>
+      <p>Конструктор для модовых серверов: любой шаблон, аргументы Текст / Число / Выбор / Игрок,
+        отправка в игру, RCON или SSA Bridge. Импорт и экспорт — в JSON.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Каталог</span>
+      <h3>3068 предметов и 19 машин</h3>
+      <p>Нерабочий спортбайк и его 12 запчастей скрыты из каталога. Остальные разделы, пресеты
+        и подсказки работают как раньше.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Иконки</span>
+      <h3>Пиктограммы категорий</h3>
+      <p>У всех 13 пунктов меню предметов появились векторные иконки, активная подсвечивается
+        акцентом. Для «Оружия» выбран новый пистолет.</p>
+    </article>
+  </div>
+</section>
+
 <section id="features" class="section">
   <h2>Что внутри</h2>
   <div class="cards">
@@ -91,7 +122,8 @@
     <article class="card">
       <img src="/assets/items.png" alt="Каталог предметов SCUM с иконками" loading="lazy">
       <h3>Каталог предметов</h3>
-      <p><strong>3081 предмет</strong> с иконками из игры, 12 категорий в порядке, удобном админу.
+      <p><strong>3068 предметов</strong> с иконками из игры и 12 категорий с собственными иконками
+        в меню и в порядке, удобном админу.
         У оружия — своё подменю (магазины, патроны, прицелы, глушители), у машины — свои узлы
         (двери, колёса, кузов, броня). Поиск по названию и выдача одной кнопкой со счётчиком.</p>
     </article>
@@ -137,7 +169,7 @@
     <article class="card">
       <img src="/assets/control.png" alt="Вкладка КОНТРОЛЬ: игроки, спавн предметов, кик и бан" loading="lazy">
       <h3>Контроль сервера</h3>
-      <p><strong>Новое в 1.6.0:</strong> удалённое управление сервером двумя способами —
+      <p><strong>Удалённое управление сервером</strong> двумя способами —
         через SSA Bridge или через RCON. Список игроков, спавн предмета выбранному, кик/бан,
         телепорт и объявление в чат без входа в игру, плюс RCON-терминал для любых команд.
         Ещё: вкладка «Журнал» и правка <code>ServerSettings.ini</code> и списков админов/банов
@@ -148,9 +180,16 @@
     <article class="card">
       <img src="/assets/commands.png" alt="Вкладка КОМАНДЫ в Scum Warden" loading="lazy">
       <h3>Команды</h3>
-      <p><strong>247 админ-команд</strong> в 16 категориях: поиск, избранное, предпросмотр и отправка.
+      <p><strong>247 встроенных админ-команд</strong> в 16 категориях: поиск, избранное, предпросмотр и отправка.
         Аргументы подсказывает программа: живые списки предметов, NPC и транспорта, числа с диапазонами,
         координаты кнопкой «ВЗЯТЬ С КАРТЫ».</p>
+    </article>
+
+    <article class="card">
+      <img src="/assets/custom.png" alt="Конструктор своих команд: аргументы и выбор цели отправки" loading="lazy">
+      <h3>Свои команды</h3>
+      <p>Конструктор команд для модовых серверов: произвольный шаблон, аргументы Текст / Число / Выбор / Игрок,
+        значения по умолчанию. Отправка в игру, RCON или SSA Bridge; импорт и экспорт в JSON.</p>
     </article>
 
     <article class="card">
@@ -166,11 +205,12 @@
 <section id="screens" class="section">
   <h2>Скриншоты</h2>
   <div class="shots">
-    <a href="/assets/map.png"><img src="/assets/map.png" alt="Карта SCUM с кластерами и списком групп" loading="lazy"></a>
+    <a href="/assets/home.png"><img src="/assets/home.png" alt="Пульт Scum Warden: счётчики и четыре плитки" loading="lazy"></a>
     <a href="/assets/items.png"><img src="/assets/items.png" alt="Каталог предметов SCUM" loading="lazy"></a>
-    <a href="/assets/npc.png"><img src="/assets/npc.png" alt="Меню NPC SCUM" loading="lazy"></a>
-    <a href="/assets/weather.png"><img src="/assets/weather.png" alt="Погода в Scum Warden" loading="lazy"></a>
-    <a href="/assets/commands.png"><img src="/assets/commands.png" alt="Команды в Scum Warden" loading="lazy"></a>
+    <a href="/assets/custom.png"><img src="/assets/custom.png" alt="Конструктор своих команд в Scum Warden" loading="lazy"></a>
+    <a href="/assets/map.png"><img src="/assets/map.png" alt="Карта SCUM с кластерами и списком групп" loading="lazy"></a>
+    <a href="/assets/commands.png"><img src="/assets/commands.png" alt="Встроенные админ-команды в Scum Warden" loading="lazy"></a>
+    <a href="/assets/control.png"><img src="/assets/control.png" alt="Удалённое управление сервером через RCON" loading="lazy"></a>
   </div>
 </section>
 
@@ -192,7 +232,7 @@
     <div>
       <h3>Установщик (рекомендуется)</h3>
       <ol class="steps steps-tight">
-        <li>Скачайте <code>ScumWarden_Setup_v1.6.0.exe</code> со страницы
+        <li>Скачайте <code>ScumWarden_Setup_v1.7.0.exe</code> со страницы
           <a href="https://github.com/Himp666/scum-warden/releases/latest">Releases</a>.</li>
         <li>Запустите, примите лицензию, выберите папку.</li>
         <li>Готово: ярлык появится в «Пуске». Права администратора не нужны.</li>
@@ -201,7 +241,7 @@
     <div>
       <h3>Портативный архив</h3>
       <ol class="steps steps-tight">
-        <li>Скачайте <code>ScumWarden_v1.6.0.zip</code>.</li>
+        <li>Скачайте <code>ScumWarden_v1.7.0.zip</code>.</li>
         <li>Распакуйте <strong>целиком</strong> в любую папку.</li>
         <li>Запустите <code>ScumWarden.exe</code>. Не вытаскивайте exe отдельно — рядом нужны
           папки <code>data</code> и <code>Images</code>.</li>
@@ -227,6 +267,13 @@
     <summary>Что нужно для работы?</summary>
     <p>Windows 10/11 (64-bit), .NET Framework 4.8 (в системе уже есть), SCUM в <strong>оконном</strong>
       режиме и права администратора на сервере — для самих команд.</p>
+  </details>
+
+  <details>
+    <summary>У меня модовый сервер. Можно добавить свои команды?</summary>
+    <p>Да. Во вкладке «Команды» есть раздел <strong>«Свои команды»</strong>: соберите шаблон, задайте
+      аргументы (Текст, Число, Выбор или Игрок) и выберите цель — игру (F9), RCON или SSA Bridge.
+      Команды хранятся локально в <code>commands_custom.json</code> и экспортируются/импортируются файлом.</p>
   </details>
 
   <details>
@@ -279,7 +326,7 @@
 <section class="section cta">
   <h2>Скачать Scum Warden</h2>
   <p>Установщик и портативный архив — в разделе Releases на GitHub. Обновление меняет только exe:
-    настройки и пресеты остаются на месте.</p>
+    настройки, пресеты и свои команды остаются на месте.</p>
   <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Перейти к скачиванию</a>
 </section>
 

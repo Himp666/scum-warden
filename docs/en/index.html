@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scum Warden — offline admin tool for SCUM: items, map, NPCs</title>
-<meta name="description" content="Offline SCUM admin tool: 3081 items with icons, a 8277-point island map with teleport, NPC menu, presets, time and weather, 247 admin commands. Free for Windows.">
+<meta name="description" content="Offline SCUM admin tool: 3068 items, a 8277-point island map, NPC menu, presets, custom commands for modded servers, time and weather. Free for Windows.">
 <link rel="canonical" href="https://scumwarden.ru/en/">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scum Warden">
 <meta property="og:title" content="Scum Warden — the offline admin tool for SCUM">
-<meta property="og:description" content="3081 items, an island map with 8277 markers and teleport, an NPC menu, presets, time and weather. Free, offline, and it never touches your game files.">
+<meta property="og:description" content="3068 items, an island map with 8277 markers and teleport, an NPC menu, presets, custom commands for modded servers, time and weather. Free, offline, and it never touches your game files.">
 <meta property="og:url" content="https://scumwarden.ru/en/">
 <meta property="og:image" content="https://scumwarden.ru/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scum Warden — the offline admin tool for SCUM">
-<meta name="twitter:description" content="3081 items, an 8277-marker map, NPCs, presets, time and weather. Free and offline.">
+<meta name="twitter:description" content="3068 items, an 8277-marker map, NPCs, presets, custom commands, time and weather. Free and offline.">
 <meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
@@ -38,10 +38,10 @@
   "operatingSystem": "Windows 10, Windows 11",
   "url": "https://scumwarden.ru/en/",
   "downloadUrl": "https://github.com/Himp666/scum-warden/releases/latest",
-  "softwareVersion": "1.6.0",
+  "softwareVersion": "1.7.0",
   "inLanguage": "en",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
-  "description": "An offline admin tool for SCUM: an item catalog with icons, an island map with teleport, an NPC menu, presets, and time and weather control."
+  "description": "An offline admin tool for SCUM: an item catalog with icons, an island map with teleport, an NPC menu, presets, a custom command builder for modded servers, and time and weather control."
 }
 </script>
 </head>
@@ -70,9 +70,9 @@
   <div class="hero-text">
     <p class="eyebrow">Windows 10/11 · .NET 4.8 · free · offline</p>
     <h1>Scum Warden — the admin tool for SCUM</h1>
-    <p class="lead">An item catalog with icons, an island map with teleport, an NPC menu, presets, weather
-      and 247 admin commands with argument autocomplete — all in a single window. It works without internet,
-      never touches your game files and needs no mods.</p>
+    <p class="lead">A catalog of 3068 items with icons, an island map with teleport, an NPC menu, presets,
+      weather, 247 admin commands with argument autocomplete and a custom command builder for modded
+      servers — all in a single window. It works without internet and never touches your game files.</p>
     <div class="hero-actions">
       <a class="btn btn-accent" href="https://github.com/Himp666/scum-warden/releases/latest">Download for Windows</a>
       <a class="btn" href="https://github.com/Himp666/scum-warden">GitHub</a>
@@ -84,6 +84,37 @@
   </div>
 </section>
 
+<section id="new" class="section">
+  <h2>What's new in 1.7.0</h2>
+  <div class="release-grid">
+    <article class="release-item">
+      <span class="tag">Interface</span>
+      <h3>A new look and the Dashboard</h3>
+      <p>Resize the window from any edge or corner and maximize it to the working area. Home is now
+        a HUD dashboard with four tiles, the map has zoom and panel buttons, and Settings open right
+        inside the main window. Transitions are smoother and can be turned off.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Commands</span>
+      <h3>Custom commands</h3>
+      <p>A builder for modded servers: any template, Text / Number / Choice / Player arguments,
+        and sending to the game, RCON or SSA Bridge. Import and export as JSON.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Catalog</span>
+      <h3>3068 items and 19 vehicles</h3>
+      <p>The non-spawning Sportbike and its 12 parts are hidden from the catalog. Every other
+        section, preset and autocomplete still works as before.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Icons</span>
+      <h3>Category pictograms</h3>
+      <p>All 13 item-menu categories now have vector icons, with the active one tinted by the accent.
+        Weapons got the new pistol icon.</p>
+    </article>
+  </div>
+</section>
+
 <section id="features" class="section">
   <h2>What's inside</h2>
   <div class="cards">
@@ -91,7 +122,8 @@
     <article class="card">
       <img src="/assets/items.png" alt="SCUM item catalog with icons" loading="lazy">
       <h3>Item catalog</h3>
-      <p><strong>3081 items</strong> with in-game icons, 12 categories in the order an admin wants them.
+      <p><strong>3068 items</strong> with in-game icons and 12 categories with their own menu icons,
+        in the order an admin wants them.
         Weapons get their own submenu (magazines, ammo, scopes, suppressors), vehicles their own parts
         (doors, wheels, body, armor). Search by name and a one-click spawn with a counter.</p>
     </article>
@@ -137,7 +169,7 @@
     <article class="card">
       <img src="/assets/control.png" alt="The CONTROL tab: players, item spawning, kick and ban" loading="lazy">
       <h3>Server control</h3>
-      <p><strong>New in 1.6.0:</strong> remote server control in two ways — SSA Bridge or RCON.
+      <p><strong>Remote server control</strong> in two ways — SSA Bridge or RCON.
         A player list, spawning an item for a chosen player, kick/ban, teleport and chat
         announcements without entering the game, plus an RCON terminal for any command.
         Also: a Journal tab and editing <code>ServerSettings.ini</code> with admin/ban lists
@@ -148,9 +180,16 @@
     <article class="card">
       <img src="/assets/commands.png" alt="The COMMANDS tab in Scum Warden" loading="lazy">
       <h3>Commands</h3>
-      <p><strong>247 admin commands</strong> in 16 categories: search, favorites, preview and send.
+      <p><strong>247 built-in admin commands</strong> in 16 categories: search, favorites, preview and send.
         The program suggests the arguments: live lists of items, NPCs and vehicles, numbers with ranges,
         and coordinates via the “TAKE FROM MAP” button.</p>
+    </article>
+
+    <article class="card">
+      <img src="/assets/custom.png" alt="Custom command builder: arguments and send-target selection" loading="lazy">
+      <h3>Custom commands</h3>
+      <p>A builder for modded servers: any template, Text / Number / Choice / Player arguments,
+        and defaults. Send to the game, RCON or SSA Bridge; import and export as JSON.</p>
     </article>
 
     <article class="card">
@@ -166,11 +205,12 @@
 <section id="screens" class="section">
   <h2>Screenshots</h2>
   <div class="shots">
-    <a href="/assets/map.png"><img src="/assets/map.png" alt="SCUM map with clusters and a group list" loading="lazy"></a>
+    <a href="/assets/home.png"><img src="/assets/home.png" alt="Scum Warden dashboard: counters and four tiles" loading="lazy"></a>
     <a href="/assets/items.png"><img src="/assets/items.png" alt="SCUM item catalog" loading="lazy"></a>
-    <a href="/assets/npc.png"><img src="/assets/npc.png" alt="SCUM NPC menu" loading="lazy"></a>
-    <a href="/assets/weather.png"><img src="/assets/weather.png" alt="Weather in Scum Warden" loading="lazy"></a>
-    <a href="/assets/commands.png"><img src="/assets/commands.png" alt="Commands in Scum Warden" loading="lazy"></a>
+    <a href="/assets/custom.png"><img src="/assets/custom.png" alt="Custom command builder in Scum Warden" loading="lazy"></a>
+    <a href="/assets/map.png"><img src="/assets/map.png" alt="SCUM map with clusters and a group list" loading="lazy"></a>
+    <a href="/assets/commands.png"><img src="/assets/commands.png" alt="Built-in admin commands in Scum Warden" loading="lazy"></a>
+    <a href="/assets/control.png"><img src="/assets/control.png" alt="Remote server control over RCON" loading="lazy"></a>
   </div>
 </section>
 
@@ -192,7 +232,7 @@
     <div>
       <h3>Installer (recommended)</h3>
       <ol class="steps steps-tight">
-        <li>Download <code>ScumWarden_Setup_v1.6.0.exe</code> from the
+        <li>Download <code>ScumWarden_Setup_v1.7.0.exe</code> from the
           <a href="https://github.com/Himp666/scum-warden/releases/latest">Releases</a> page.</li>
         <li>Run it, accept the license, pick a folder.</li>
         <li>Done: a shortcut shows up in the Start menu. No administrator rights needed.</li>
@@ -201,7 +241,7 @@
     <div>
       <h3>Portable archive</h3>
       <ol class="steps steps-tight">
-        <li>Download <code>ScumWarden_v1.6.0.zip</code>.</li>
+        <li>Download <code>ScumWarden_v1.7.0.zip</code>.</li>
         <li>Unpack it <strong>completely</strong> into any folder.</li>
         <li>Run <code>ScumWarden.exe</code>. Don't pull the exe out on its own — it needs the
           <code>data</code> and <code>Images</code> folders next to it.</li>
@@ -227,6 +267,13 @@
     <summary>What do I need to run it?</summary>
     <p>Windows 10/11 (64-bit), .NET Framework 4.8 (already in the system), SCUM in <strong>windowed</strong>
       mode, and administrator rights on the server — for the commands themselves.</p>
+  </details>
+
+  <details>
+    <summary>I run a modded server. Can I add my own commands?</summary>
+    <p>Yes. The <strong>Custom commands</strong> section of the Commands tab lets you build a template,
+      set arguments (Text, Number, Choice or Player) and pick a target — the game (F9), RCON or SSA Bridge.
+      They are stored locally in <code>commands_custom.json</code> and can be exported/imported as a file.</p>
   </details>
 
   <details>
@@ -279,7 +326,7 @@
 <section class="section cta">
   <h2>Download Scum Warden</h2>
   <p>The installer and the portable archive are on the Releases page on GitHub. An update replaces only
-    the exe: your settings and presets stay in place.</p>
+    the exe: your settings, presets and custom commands stay in place.</p>
   <a class="btn btn-accent btn-big" href="https://github.com/Himp666/scum-warden/releases/latest">Go to the download page</a>
 </section>
 
