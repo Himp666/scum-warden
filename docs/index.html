@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scum Warden — админ-инструмент SCUM: карта, предметы, NPC</title>
-<meta name="description" content="Бесплатный офлайн-инструмент для админов SCUM: 3068 предметов, карта с 8277 точками, меню NPC, пресеты, свои команды для модовых серверов, время и погода.">
+<meta name="description" content="Бесплатный офлайн-инструмент для админов SCUM: 3070 предметов, карта с 8277 точками, меню NPC, пресеты, свои команды для модовых серверов, время и погода.">
 <link rel="canonical" href="https://scumwarden.ru/">
 <link rel="alternate" hreflang="ru" href="https://scumwarden.ru/">
 <link rel="alternate" hreflang="en" href="https://scumwarden.ru/en/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scum Warden">
 <meta property="og:title" content="Scum Warden — офлайн-инструмент администратора SCUM">
-<meta property="og:description" content="3068 предметов, карта острова с 8277 точками и телепортом, меню NPC, пресеты, свои команды, время и погода. Бесплатно, офлайн, без вмешательства в файлы игры.">
+<meta property="og:description" content="3070 предметов, карта острова с 8277 точками и телепортом, меню NPC, пресеты, свои команды, время и погода. Бесплатно, офлайн, без вмешательства в файлы игры.">
 <meta property="og:url" content="https://scumwarden.ru/">
 <meta property="og:image" content="https://scumwarden.ru/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scum Warden — офлайн-инструмент администратора SCUM">
-<meta name="twitter:description" content="3068 предметов, карта 8277 точек, NPC, пресеты, свои команды, время и погода. Бесплатно, офлайн.">
+<meta name="twitter:description" content="3070 предметов, карта 8277 точек, NPC, пресеты, свои команды, время и погода. Бесплатно, офлайн.">
 <meta name="twitter:image" content="https://scumwarden.ru/assets/og.png">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
@@ -38,7 +38,7 @@
   "operatingSystem": "Windows 10, Windows 11",
   "url": "https://scumwarden.ru/",
   "downloadUrl": "https://github.com/Himp666/scum-warden/releases/latest",
-  "softwareVersion": "1.7.0",
+  "softwareVersion": "1.8.0",
   "inLanguage": "ru",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
   "description": "Офлайн-инструмент администратора SCUM: каталог предметов с иконками, карта острова с телепортом, меню NPC, пресеты, конструктор своих команд для модовых серверов, управление временем и погодой."
@@ -92,7 +92,7 @@
   <div class="hero-text">
     <p class="eyebrow">Windows 10/11 · .NET 4.8 · бесплатно · офлайн</p>
     <h1>Scum Warden — инструмент администратора SCUM</h1>
-    <p class="lead">Каталог из 3068 предметов с иконками, карта острова с телепортом, меню NPC, пресеты,
+    <p class="lead">Каталог из 3070 предметов с иконками, конструктор контейнеров, карта острова с телепортом, меню NPC, пресеты,
       погода, 247 админ-команд с автозаполнением аргументов и конструктор своих команд для модовых
       серверов — в одном окне. Работает без интернета и не трогает файлы игры.</p>
     <div class="hero-actions">
@@ -108,32 +108,32 @@
 </section>
 
 <section id="new" class="section">
-  <h2>Что нового в 1.7.0</h2>
+  <h2>Что нового в 1.8.0</h2>
   <div class="release-grid">
     <article class="release-item">
+      <span class="tag">Контейнеры</span>
+      <h3>Конструктор контейнеров</h3>
+      <p>474 контейнера и 2583 предмета: выбираете рюкзак или сундук, собираете содержимое — программа
+        считает ячейки, вес и лимит и показывает раскладку. «Заполнить» наполняет контейнер до первого
+        неполного комплекта, а именованные шаблоны сохраняют сборку.</p>
+    </article>
+    <article class="release-item">
+      <span class="tag">Надёжность</span>
+      <h3>Честный ответ SCUM</h3>
+      <p>После отправки программа читает SCUM.log: отказ «not allowed to be spawned» показывается
+        красным статусом, а не выглядит успехом. Для #SpawnItem подтверждается Spawned.</p>
+    </article>
+    <article class="release-item">
       <span class="tag">Интерфейс</span>
-      <h3>Новый вид и «Пульт»</h3>
-      <p>Окно тянется за края и углы и разворачивается на рабочую область. На «Главной» — HUD
-        и четыре плитки, у карты — кнопки масштаба и скрытия панелей, настройки открываются прямо
-        в основном окне. Переходы стали плавными, их можно выключить.</p>
+      <h3>Индикатор окна SCUM</h3>
+      <p>В шапке — зелёный кружок «SCUM запущен», если окно игры найдено, или красный «окно SCUM не
+        найдено». Состояние обновляется раз в секунду, рядом есть подсказка.</p>
     </article>
     <article class="release-item">
-      <span class="tag">Команды</span>
-      <h3>Свои команды</h3>
-      <p>Конструктор для модовых серверов: любой шаблон, аргументы Текст / Число / Выбор / Игрок,
-        отправка в игру, RCON или SSA Bridge. Импорт и экспорт — в JSON.</p>
-    </article>
-    <article class="release-item">
-      <span class="tag">Каталог</span>
-      <h3>3068 предметов и 19 машин</h3>
-      <p>Нерабочий спортбайк и его 12 запчастей скрыты из каталога. Остальные разделы, пресеты
-        и подсказки работают как раньше.</p>
-    </article>
-    <article class="release-item">
-      <span class="tag">Иконки</span>
-      <h3>Пиктограммы категорий</h3>
-      <p>У всех 13 пунктов меню предметов появились векторные иконки, активная подсвечивается
-        акцентом. Для «Оружия» выбран новый пистолет.</p>
+      <span class="tag">Язык и каталог</span>
+      <h3>Русские имена и «Слёзы Феникса»</h3>
+      <p>2729 русских названий предметов и русские подписи аргументов команд. В каталоге 3070
+        предметов, массовый спавн одинаковых предметов — одной командой.</p>
     </article>
   </div>
 </section>
@@ -145,10 +145,17 @@
     <article class="card">
       <img src="/assets/items.png" alt="Каталог предметов SCUM с иконками" loading="lazy">
       <h3>Каталог предметов</h3>
-      <p><strong>3068 предметов</strong> с иконками из игры и 12 категорий с собственными иконками
+      <p><strong>3070 предметов</strong> с иконками из игры и 12 категорий с собственными иконками
         в меню и в порядке, удобном админу.
         У оружия — своё подменю (магазины, патроны, прицелы, глушители), у машины — свои узлы
         (двери, колёса, кузов, броня). Поиск по названию и выдача одной кнопкой со счётчиком.</p>
+    </article>
+
+    <article class="card">
+      <img src="/assets/containers.png" alt="Конструктор контейнеров Scum Warden" loading="lazy">
+      <h3>Контейнеры</h3>
+      <p><strong>474 контейнера и 2583 предмета</strong>: прогноз ячеек, веса и лимитов с учётом стаков,
+        раскладка с поворотами, «Комплекты 1…99», «Заполнить» и шаблоны. Честный ответ SCUM по SCUM.log.</p>
     </article>
 
     <article class="card">
@@ -255,7 +262,7 @@
     <div>
       <h3>Установщик (рекомендуется)</h3>
       <ol class="steps steps-tight">
-        <li>Скачайте <code>ScumWarden_Setup_v1.7.0.exe</code> со страницы
+        <li>Скачайте <code>ScumWarden_Setup_v1.8.0.exe</code> со страницы
           <a href="https://github.com/Himp666/scum-warden/releases/latest">Releases</a>.</li>
         <li>Запустите, примите лицензию, выберите папку.</li>
         <li>Готово: ярлык появится в «Пуске». Права администратора не нужны.</li>
@@ -264,7 +271,7 @@
     <div>
       <h3>Портативный архив</h3>
       <ol class="steps steps-tight">
-        <li>Скачайте <code>ScumWarden_v1.7.0.zip</code>.</li>
+        <li>Скачайте <code>ScumWarden_v1.8.0.zip</code>.</li>
         <li>Распакуйте <strong>целиком</strong> в любую папку.</li>
         <li>Запустите <code>ScumWarden.exe</code>. Не вытаскивайте exe отдельно — рядом нужны
           папки <code>data</code> и <code>Images</code>.</li>
@@ -331,7 +338,7 @@
     <p>Если Scum Admin Helper (SAH) полностью закрывает твои задачи — второй инструмент не нужен, и это нормально. Scum Warden —
       не замена SAH и не попытка сделать «ещё один такой же». Scum Admin Helper (SAH) — широкий серверный комбайн: игроки,
       отряды, экономика, настройки, контейнеры. Scum Warden — сфокусированный пульт для каталога, карты,
-      NPC и команд: 3068 предметов с иерархией оружия и транспорта, 824 вещи одежды с фильтрами, 247 команд
+      NPC и команд: 3070 предметов с иерархией оружия и транспорта, 824 вещи одежды с фильтрами, 247 команд
       с подсказками и <strong>конструктор собственных команд для модовых серверов</strong>. Управлять
       сервером мы тоже умеем — через RCON или SSA Bridge, со списком игроков, кик/баном, временем, погодой,
       файлами и списками. Так что если тебе нужен именно второй SAH — он тебе не нужен. А вот держать Warden
